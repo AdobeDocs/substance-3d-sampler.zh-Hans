@@ -1,8 +1,7 @@
 ---
 description: 了解如何在Substance 3D Sampler中使用“性能”模式来提高性能，或者在满足最低系统要求的计算机上运行Sampler。
 title: 性能模式
-hold: true
-source-git-commit: ce1229a1dfc9f6c8871c524b54a0641bdde19ee7
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '326'
 ht-degree: 1%

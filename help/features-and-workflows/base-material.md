@@ -1,16 +1,14 @@
 ---
-breadcrumb-title: ''
+breadcrumb-title: ""
 description: 了解如何使用Sampler中的基础材质，这是高效编辑材料的绝佳起点。
-title: 用作位图
-user-guide-description: ''
-user-guide-title: ''
-source-git-commit: 0f989901713dd30f8f936de2445caf5dc70a9225
+title: 基础材质
+user-guide-description: ""
+user-guide-title: ""
+source-git-commit: 1c96aba0485224fb7bdb40931f74b7b016a7a08f
 workflow-type: tm+mt
-source-wordcount: '574'
+source-wordcount: '573'
 ht-degree: 4%
-
 ---
-
 
 # 基础材质
 
@@ -99,7 +97,7 @@ ht-degree: 4%
 
 ## 创建材料时“应用预设值”
 
-创建新素材时，您可以选择应用创建新素材面板中的预设值。
+创建新材料时，您可以选择从创建新材料面板中应用预设值。
 此选项卡的功能
 
 * 用选定的预设缩略图表示的值替换基础材质的默认值
