@@ -1,8 +1,8 @@
 ---
 description: 查看Substance 3D Sampler版本6.1的发行说明，了解新增功能、改进和工作流程增强功能。
 title: 版本6.1
-hold: true
-source-git-commit: c2edde227b7c2220f21c20e865f5d8291c3b7a62
+hold: false
+source-git-commit: 19e596468a9144ad032ba2a488487fd4582ee5e0
 workflow-type: tm+mt
 source-wordcount: '1406'
 ht-degree: 0%
@@ -36,7 +36,7 @@ ht-degree: 0%
 
 ## V6.1发行说明
 
-*（发布日期：2026年11月19日）*
+*（发布日期：2026年12月8日）*
 
 ## 已添加
 
