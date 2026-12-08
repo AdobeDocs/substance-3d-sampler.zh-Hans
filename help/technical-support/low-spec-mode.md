@@ -1,8 +1,8 @@
 ---
 title: 低规格模式
 description: 了解低规格模式，当硬件不满足最低系统要求时，Sampler会启用该模式。
-hold: true
-source-git-commit: 59761aab02bff266047813f1714e3f53ddcb805c
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '222'
 ht-degree: 0%
@@ -28,7 +28,7 @@ ht-degree: 0%
 
 ![](../assets/low-spec-mode-export-message.png)
 
-*此消息在&#x200B;**低规范模式**&#x200B;下出现在&#x200B;**导出窗口**&#x200B;中，以提供额外信息。*
+*此消息在&#x200B;**低规范模式**下出现在&#x200B;**导出窗口**中，以提供额外信息。*
 
 ## 如何判断是否已启用低规格模式？
 

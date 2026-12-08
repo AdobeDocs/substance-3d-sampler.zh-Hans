@@ -1,5 +1,5 @@
 ---
-helpx_url: "https://helpx.adobe.com/cn/substance-3d-sampler/getting-started.html"
+helpx_url: "https://helpx.adobe.com/substance-3d-sampler/getting-started.html"
 breadcrumb-title: ""
 description: 开始使用Substance 3D Sampler ，了解材料创建、项目管理和工作流程优化的基础知识。
 helpx_creative_field: ""
@@ -10,8 +10,8 @@ helpx_tags: ""
 title: 快速入门
 user-guide-description: ""
 user-guide-title: ""
-hold: true
-source-git-commit: 8b2438eb381e35c19ab379a5fc14c962fd5b9b0a
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '201'
 ht-degree: 3%
