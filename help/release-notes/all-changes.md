@@ -1,14 +1,14 @@
 ---
-helpx_url: 'https://helpx.adobe.com/cn/substance-3d-sampler/release-notes/all-changes.html'
+helpx_url: 'https://helpx.adobe.com/substance-3d-sampler/release-notes/all-changes.html'
 breadcrumb-title: ''
 description: 查看所有Substance 3D Sampler版本之间的更改和更新，以跟踪功能随时间的演变和改进。
 helpx_description: Sampler > Release Notes > All Changes
 title: 所有更改
 user-guide-description: ''
 user-guide-title: ''
-source-git-commit: 275dc218870f111aa99533840a5aea4c3d22f0cf
+source-git-commit: 19e596468a9144ad032ba2a488487fd4582ee5e0
 workflow-type: tm+mt
-source-wordcount: '24964'
+source-wordcount: '26210'
 ht-degree: 0%
 ---
 
@@ -18,16 +18,129 @@ ht-degree: 0%
 
 ## 版本6
 
+## V6.1发行说明
+
+*（发布日期：2026年12月8日）*
+
+## 已添加
+
+* &amp;lbrack；3D 视图&amp;rbrack；使用细分版本更新内置网格
+* &amp;lbrack；Application&amp;rbrack；报告最低硬件要求警告的新方法
+* &amp;lbrack；Captis&amp;rbrack；添加一个可在4到8个偏振角之间进行选择的选项
+* &amp;lbrack；Captis&amp;rbrack；检测断开连接的Captis设备
+* &amp;lbrack；Captis&amp;rbrack；新建字幕快速操作
+* &amp;lbrack；Content&amp;rbrack；更新刺绣入门资源和网格资源
+* &amp;lbrack；Export&amp;rbrack；正确地向用户报告导出失败
+* &amp;lbrack；Export&amp;rbrack；更新虚构引擎4导出预设（重命名为虚构引擎5）
+* &amp;lbrack；Performance&amp;rbrack；从文件创建资源现在是异步的
+* &amp;lbrack；Performance&amp;rbrack；将工作负载从主线程移动到工作线程
+* &amp;lbrack；性能&amp;rbrack；新性能模式
+* &amp;lbrack；Project&amp;rbrack；在项目保存失败时警告用户
+* &amp;lbrack；Scripting&amp;rbrack；针对资源的新的generate_thumbnail方法和针对资源的新类型属性
+* &amp;lbrack；脚本编写&amp;rbrack；从Python模块将3D视图快照渲染到文件
+* &amp;lbrack；UI&amp;rbrack；单击放置区域上的任意位置可打开文件对话框
+* &amp;lbrack；UI&amp;rbrack；左侧导览栏工具（色调均化、裁切、拼贴、变换、修复、颜色……）的快捷方式
+* &amp;lbrack；UI&amp;rbrack；升级qt-spectrum以获取最新图标
+
+## 固定
+
+* &amp;lbrack；3D 视图&amp;rbrack；修复立即UV 偏移和旋转，移除OpenPBR的正常缩放
+* &amp;lbrack；3D 视图&amp;rbrack；修复Linux上的Hydra视口渲染
+* &amp;lbrack；3D 视图&amp;rbrack；通过确保在删除崩溃时不进行阶段编辑来防止视口
+* &amp;lbrack；3D 视图&amp;rbrack；在更改显示的资源时正确删除位移(Height)信息
+* &amp;lbrack；3D 视图&amp;rbrack；在删除网格时正确更新文档
+* &amp;lbrack；Analytics&amp;rbrack；在Analytics SDK无法初始化时阻止崩溃
+* &amp;lbrack；Application&amp;rbrack；确保在计算动态筛选器调试信息时曲面保持活动状态
+* &amp;lbrack；Application&amp;rbrack；在场景中退出时修复崩溃
+* &amp;lbrack；Application&amp;rbrack；修复在资产数据库服务关闭期间删除资产时可能发生的崩溃
+* &amp;lbrack；应用程序&amp;rbrack；修复Eclair关闭资源和生成器生命周期
+* &amp;lbrack；应用程序&amp;rbrack；强化Qt和应用程序关闭路径
+* &amp;lbrack；Application&amp;rbrack；使用RAM和VRAM安全边距提高低于最低规格检测
+* &amp;lbrack；Application&amp;rbrack；在挂起的缓存请求完成时保持批处理渲染器处于活动状态
+* &amp;lbrack；Application&amp;rbrack；防止由并发Substance框架访问导致的崩溃
+* &amp;lbrack；Application&amp;rbrack；在访问崩溃之前，通过测试节点阻止节点不为空
+* &amp;lbrack；Application&amp;rbrack；防止因访问空矢量的第一个元素而导致崩溃
+* &amp;lbrack；Application&amp;rbrack；阻止invalidateVisibleIfs中的崩溃
+* &amp;lbrack；Application&amp;rbrack；在数据库服务关闭时创建资源时阻止崩溃
+* &amp;lbrack；Application&amp;rbrack；在退出时防止出现争用情况
+* &amp;lbrack；Application&amp;rbrack；使缓存调试信息线程安全，以防止崩溃
+* &amp;brack；Assets&amp;rbrack；确保资源在正确的锁后得到正确的保护
+* &amp;lbrack；Assets&amp;rbrack；在主线程上更新树集合模型
+* &amp;lbrack；Captis&amp;rbrack；在手动模式下强度值有错误
+* &amp;lbrack；Captis&amp;rbrack；防止用户选择大于后端允许的区域
+* &amp;lbrack；通道设置&amp;rbrack；在ASM中双出现SpecularColor
+* &amp;lbrack；通道设置&amp;rbrack；修复从字符串创建的使用的ID
+* &amp;lbrack；Content&amp;rbrack；Atlas Scatter不透明度问题
+* &amp;lbrack；Content&amp;rbrack；刺绣滤镜缺少金属功能
+* &amp;lbrack；Content&amp;rbrack；修复穿孔过滤器
+* &amp;lbrack；Content&amp;rbrack；修复风格化滤镜的类别和“资源”面板中的几项修复
+* &amp;lbrack；Content&amp;rbrack；更新填充筛选器
+* &amp;lbrack；Creative Cloud&amp;rbrack；修复Creative Cloud中3D资源的路径
+* &amp;lbrack；引擎&amp;rbrack；在作业被取消的情况下访问引擎数据时阻止崩溃
+* &amp;lbrack；Export&amp;rbrack；添加防御代码以检查结构的树不为空
+* &amp;lbrack；Export&amp;rbrack；用于避免SBS生成中崩溃的防御代码
+* &amp;lbrack；Export&amp;rbrack；允许输出自定义用法，即使引擎已知道这些用法
+* &amp;lbrack；导出&amp;rbrack；修复导出预设
+* &amp;lbrack；Export&amp;rbrack；法线图在USD中导出为Raw
+* &amp;lbrack；Export&amp;rbrack；使用预设导出时，使用输出标签而不是用法
+* &amp;lbrack；公开参数&amp;rbrack；修复动态筛选器上的公开参数
+* &amp;lbrack；公开参数&amp;rbrack；修复公开参数名称更改时的更新
+* &amp;lbrack；Filters&amp;rbrack；确保动态筛选器微调标识符在每个平台上的每次运行之间都相同
+* &amp;lbrack；Filters&amp;rbrack；隐藏自动拼贴映射选择中不支持的用法
+* &amp;lbrack；图层&amp;rbrack；更改图层可见性将始终重新创建结构
+* 在某物上拼合仿制图章时崩溃(&amp;L)
+* &amp;lbrack；Layers&amp;rbrack；直接在堆叠上插入生成器现在可正确设置调整和节点名称
+* &amp;lbrack；Layers&amp;rbrack；插入带有“填充”的生成器可在拾色器中正确显示纹理
+* &amp;lbrack；图层&amp;rbrack；在绘制时防止更改填充的崩溃
+* &amp;lbrack；图层&amp;rbrack；在项目内切换材料时刷新属性面板
+* &amp;lbrack；本地化&amp;rbrack；将中文字符集固定为GB18030
+* &amp;lbrack；物理尺寸&amp;rbrack；禁用物理尺寸时禁用物理缩放
+* &amp;lbrack；物理尺寸&amp;rbrack；在填写时保持物理尺寸和输入大小可编辑
+* 在仿制图章上绘画后存储时的&amp;lbrack；项目&amp;rbrack；崩溃
+* &amp;lbrack；Project&amp;rbrack；确保会话和项目名称已实际保存
+* &amp;lbrack；Project&amp;rbrack；在保存过程中进行编辑时，保持项目标记为已修改
+* &amp;lbrack；Project&amp;rbrack；保存树时防止崩溃
+* &amp;lbrack；Project&amp;rbrack；从数据库还原损坏的项目时返回
+* &amp;lbrack；快速操作&amp;rbrack；在堆叠中没有图像时显示图像选择弹出窗口
+* &amp;lbrack；快速操作&amp;rbrack；修复快速操作问题；取消快速操作不再关闭快速启动
+* &amp;lbrack；快速操作&amp;rbrack；导入纹理要求启用某些通道，但不应该启用
+* &amp;lbrack；快速操作&amp;rbrack；在快速操作无法加载时防止崩溃
+* &amp;lbrack；快速操作&amp;rbrack；更新快速操作内容
+* &amp;lbrack；渲染&amp;rbrack；修复ASM材料的combineNormalAndHeight
+* &amp;lbrack；渲染&amp;rbrack；修复带有Vulkan的可显示纹理的使用情况
+* &amp;lbrack；正在渲染&amp;rbrack；当唯一用法输出发生更改时将树标记为已修改
+* &amp;lbrack；渲染&amp;rbrack；切换网格时保留材料值和渲染设置
+* &amp;lbrack；渲染&amp;rbrack；使用正确的引用结构计算要计算的树节点
+* &amp;lbrack；脚本&amp;rbrack；在render_场景中应用纹理拼贴参数
+* &amp;lbrack；脚本编写&amp;rbrack；在导出过程中发生错误时不要停止
+* &amp;lbrack；脚本&amp;rbrack；确保import_images()返回导入的图层
+* &amp;lbrack；脚本编写&amp;rbrack；将图像微调设置为图像资源引用失败
+* &amp;lbrack；脚本&amp;rbrack；在“日志”面板中显示Python脚本错误
+* &amp;lbrack；脚本编写&amp;rbrack； get_filters()不返回动态筛选器
+* &amp;lbrack；Thumbnail&amp;rbrack；生成缩略图时修复潜在崩溃
+* &amp;lbrack；Thumbnail&amp;rbrack；在版面更改时重新创建缩略图生成器
+* &amp;lbrack；UI&amp;rbrack；更改资源可能会将Height缩放设置为滑块最大值
+* &amp;lbrack；UI&amp;rbrack；在纹理中绘制会实时更新纹理选择器
+* &amp;lbrack；UI&amp;rbrack；进入全屏模式时未最大化，现在会填充整个窗口
+* &amp;lbrack；UI&amp;rbrack；修复损坏的Substance杂志链接
+* 打包；UI&amp;rbrack；修复导出弹出边距(&amp;L)
+* 打包；UI&amp;rbrack；修复章节标题大小(&amp;L)
+* &amp;lbrack；UI&amp;rbrack；修复字符串中的拼写错误
+* &amp;lbrack；UI&amp;rbrack；将移动面板固定到左侧辅助屏幕
+* &amp;lbrack；UI&amp;rbrack； Linux文件对话框现在使用GTK插件
+* &amp;lbrack；UI&amp;rbrack；防止单击通过快速访问器
+* &amp;lbrack；UI&amp;rbrack；显示表情符号时防止崩溃
+* &amp;lbrack；UI&amp;rbrack；将.ssa文件重命名为“Adobe Substance 3D Sampler archive”（无版本或Beta版）
+* &amp;lbrack；UI&amp;rbrack；使用鼠标时恢复可闪烁的减速
+* &amp;lbrack；UI&amp;rbrack； “创建新材料”对话框中的小修复
+
 ### **6.0.4**
 
 *（发布日期：2026年9月24日）*
 
-**已更改**
-[引擎]将Substance 引擎更新到9.6.1
+**已更改**&amp;lbrack；引擎&amp;rbrack；将Substance 引擎更新为9.6.1
 
-**固定**
-将图像添加到浮雕蒙版时[图层]崩溃
-[安全性]常规修复
+**修复**&amp;lbrack；向浮雕蒙版添加图像时Layers&amp;rbrack；崩溃&amp;lbrack；安全&amp;rbrack；常规修复
 
 ### **6.0.3**
 
@@ -35,7 +148,7 @@ ht-degree: 0%
 
 **已修复：**
 
-[渲染]恢复错误的NVIDIA驱动程序的临时解决方法
+&amp;lbrack；渲染&amp;rbrack；恢复故障NVIDIA驱动程序的临时解决方法
 
 ### **6.0.2**
 
@@ -64,8 +177,8 @@ ht-degree: 0%
 * &amp;lbrack；Project&amp;rbrack；确保创建新资源时的资源分辨率为默认分辨率(2k x 2k)
 * &amp;lbrack；Project&amp;rbrack；重新打开用于打开先前版本的当前项目
 * &amp;lbrack；Project&amp;rbrack； Sampler不再提供恢复损坏项目备份的功能
-* &amp;lbrack；渲染&amp;rbrack；以最大2k分辨率渲染素材缩览图
-* &amp;lbrack；UI&amp;rbrack；用于避免用户速度超过UI时崩溃的防御代码
+* &amp;lbrack；渲染&amp;rbrack；最大分辨率为2k的渲染材料缩览图
+* &amp;lbrack；UI&amp;rbrack；防御性代码，可在用户速度超过UI时避免崩溃
 
 ### **6.0.1**
 
@@ -73,17 +186,17 @@ ht-degree: 0%
 
 **已添加：**
 
-* &amp;lbrack；Application&amp;rbrack；在打开具有3D对象或环境光照的项目时警告用户
+* &amp;lbrack；Application&amp;rbrack；打开包含3D对象或环境光的项目时向用户发出警告
 * &amp;lbrack；Captis&amp;rbrack；使UI适应小屏幕
 * &amp;lbrack；Captis&amp;rbrack；更新标题UI
 * &amp;lbrack；通道设置&amp;rbrack；在ASM中使用SSS通道时自动激活SSS
-* &amp;lbrack；Engine&amp;rbrack；将Substance 引擎更新到版本9.4.3
+* &amp;lbrack；引擎&amp;rbrack；将Substance 引擎更新到9.4.3版
 * &amp;lbrack；预设&amp;rbrack；默认情况下会打开“应用预设缩略图值”
 * &amp;lbrack；资源&amp;rbrack；默认情况下显示“所有库”，而不是在“资源”面板中显示“起始资源”
 * &amp;lbrack；脚本编写&amp;rbrack；添加Python函数以管理图层的“应用对象”
 * &amp;lbrack；UI&amp;rbrack；资源列表现在可响应：资源大小适应容器
-* 默认情况下显示3D/2D视图(&amp;lbrack)；UI&amp;rbrack；
-* 从资源管理器中删除素材时，&amp;lbrack；UI&amp;rbrack；显示素材优化弹出窗口
+* &amp;lbrack；UI&amp;rbrack；默认情况下显示3D/2D 视图
+* &amp;lbrack；UI&amp;rbrack；从资源管理器中删除材料时显示材料优化弹出窗口
 * &amp;lbrack；UI&amp;rbrack；启用设备栏按钮工具提示的翻转
 
 **已修复：**
@@ -176,26 +289,26 @@ ht-degree: 0%
 * &amp;lbrack；Layers&amp;rbrack；改进了拼合图层时的消息
 * &amp;lbrack；图层&amp;rbrack；改进了图像导入和拼合图层的缩览图
 * &amp;lbrack；入门&amp;rbrack；更新了主屏幕上的学习内容
-* &amp;lbrack；Project&amp;rbrack；恢复崩溃前上次保存的会话状态
+* &amp;lbrack；Project&amp;rbrack；在崩溃之前恢复上次保存的会话状态
 * 应用程序图标更新(&amp;L)&amp;L)
 
 **已修复：**
 
-* &amp;lbrack；Application&amp;rbrack；在图层栈栈中插入素材可能会导致macOS崩溃
-* &amp;lbrack；Application&amp;rbrack；在macOS上重载时可能崩溃
-* &amp;lbrack；Application&amp;rbrack；在视频内存已满的情况下添加图层时可能会崩溃
-* &amp;lbrack；Application&amp;rbrack；打开项目时可能崩溃
+* &amp;lbrack；Application&amp;rbrack；在图层堆叠中插入材料可能会导致macOS上出现崩溃
+* Application&amp;rbrack；在macOS上重载时可能崩溃(&amp;L)
+* &amp;lbrack；Application&amp;rbrack；在视频内存已满的情况下添加图层时可能崩溃
+* &amp;lbrack；Application&amp;rbrack；打开项目时可能的崩溃
 * &amp;lbrack；Captis&amp;rbrack；在自动强度校准后不久运行自动对焦时失败
 * &amp;lbrack；Captis&amp;rbrack；首次捕获后的可靠性和性能问题
 * &amp;lbrack；Captis&amp;rbrack；在捕捉结束时复制文件时速度减慢并出错
 * 查询Captis设备信息时发生&amp;lbrack；Captis&amp;rbrack；小内存泄漏
 * &amp;lbrack；Export&amp;rbrack；多滑块公开参数生成损坏的.sbsar文件
-* &amp;lbrack；Layers&amp;rbrack；切换资源时，自动拼贴图案重置为默认值
-* &amp;lbrack；图层&amp;rbrack；默认自定基色显示为红色
-* &amp;lbrack；Layers&amp;rbrack；可以对仿制图章子图层进行部分拼合，这会导致渲染问题
-* &amp;lbrack；Layers&amp;rbrack；在渲染过程中微调图层栈栈时可能会崩溃
-* 更改源声道时，自动拼贴目标区域步骤中出现意外错误(&amp;L)
-* 创建新素材时，有时显示错误的缩览图(&amp;L)
+* 切换资源时，&amp;lbrack；图层&amp;rbrack；自动拼贴图案重置为默认值
+* &amp;lbrack；图层&amp;rbrack；默认自定base color显示为红色
+* &amp;lbrack；Layers&amp;rbrack；仿制图章子图层的部分拼合可能引起渲染问题
+* &amp;lbrack；Layers&amp;rbrack；在渲染过程中微调图层堆叠时可能的崩溃
+* 更改源通道时，自动拼贴目标区域步骤中出现意外错误(&amp;L)
+* 创建新材料时有时显示&amp;lbrack；Project&amp;rbrack；错误的缩览图
 * &amp;lbrack；快速操作&amp;rbrack；某些快速操作的输入计数错误
 * &amp;lbrack；UI&amp;rbrack；动作组按钮具有不同的宽度
 * 文本字段中的“清除”按钮有时会触发焦点丢失(&amp;L)
@@ -241,9 +354,9 @@ ht-degree: 0%
 * &amp;lbrack；UI&amp;rbrack；如果滑块标签太长，则无法访问重置按钮
 * 按Return键或单击注销不会移除文本字段中的焦点(&amp;L)
 * &amp;lbrack；UI&amp;rbrack；有时会在“物理尺寸”面板中显示不需要的工具提示
-* &amp;lbrack；UI&amp;rbrack；创建空项目时，3D视图显示的网格不正确
+* &amp;lbrack；UI&amp;rbrack；创建空项目时，3D视图显示错误的网格
 * &amp;lbrack；UI&amp;rbrack；公开拾色器输入时，悬停时其标签消失
-* &amp;lbrack；UI&amp;rbrack；公开参数时，有时彩色点位置不正确
+* &amp;lbrack；UI&amp;rbrack；公开参数时，色点有时定位不正确
 
 ### **5.1.0大佛罗里达大区**
 
@@ -251,19 +364,19 @@ ht-degree: 0%
 
 **已添加：**
 
-* &amp;lbrack；2D视图&amp;rbrack；画笔大小现在可适应当前的纹理分辨率
-* &amp;lbrack；3D视图&amp;rbrack；在首选项中切换3D渲染的原生显示比例
-* &amp;lbrack；应用程序渲染引擎更新(&amp;r)
+* &amp;lbrack；2D 视图&amp;rbrack；画笔大小现在可适应当前纹理分辨率
+* &amp;lbrack；3D 视图&amp;rbrack；在首选项中切换3D渲染的原生显示比例
+* &amp;lbrack；应用程序&amp;rbrack；渲染引擎更新
 * &amp;lbrack；Captis&amp;rbrack；在预览期间添加“制作正方形”可能性
 * &amp;lbrack；Captis&amp;rbrack；自动物理尺寸检测
-* &amp;lbrack；捕捉新素材将创建新资源(&amp;R)
+* &amp;lbrack；捕捉新材料将创建新资源(&amp;R)
 * &amp;lbrack；Captis&amp;rbrack；将下拉菜单中的分辨率选择更改为像素/英寸或厘米，而不是最大区域的像素分辨率
 * &amp;lbrack；Captis&amp;rbrack；校准上下文帮助
 * &amp;lbrack；Captis&amp;rbrack；生成粗糙度映射
 * &amp;lbrack；Captis&amp;rbrack；在缺少默认校准文件时警告用户
-* &amp;lbrack；过滤器&amp;rbrack；结构化素材和扫描的自动拼贴过滤器
+* &amp;lbrack；过滤器&amp;rbrack；结构化材料和扫描的自动拼贴过滤器
 * Lbrack；滤镜&amp;Rbrack；新褶皱移除器滤镜(&amp;L)
-* 仿制图章滤镜中的新功能(&amp;L)&amp;R)
+* &amp;lbrack；Filters&amp;rbrack；仿制图章滤镜中的新功能
 * &amp;lbrack；滤镜&amp;rbrack；均衡滤镜中的新功能
 * Lbrack；Layers&amp;rbrack；拼合图层的功能
 * 右键单击图层以重命名、复制、删除或拼合图层时，&amp;lbrack；图层的&amp;rbrack；上下文菜单
@@ -300,9 +413,9 @@ ht-degree: 0%
 * &amp;lbrack；Filters&amp;rbrack；使用“放大”滤镜后出现错误的输出大小
 * &amp;lbrack；滤镜&amp;rbrack；缺少环境旋转和风格化滤镜的图标
 * &amp;lbrack；Filters&amp;rbrack；更新某些滤镜可能会导致渲染错误
-* 混合两种材质时，图层&amp;rbrack；首次渲染不正确(&amp;L)
+* 混合两个材料时，Layers&amp;rbrack；第一个渲染不正确(&amp;l)
 * &amp;lbrack；Layers&amp;rbrack；更新图层的按钮显示“全部更新”，即使只有一个更新也是如此
-* 在图层栈栈中导入图像时，&amp;lbrack；图层&amp;rbrack；不必要的计算
+* 在图层堆叠中导入图像时&amp;lbrack；图层&amp;rbrack；不必要的计算
 * &amp;lbrack；Performance&amp;rbrack；改进法线贴图格式处理以减少渲染时间
 * &amp;lbrack；物理尺寸&amp;rbrack；手动测量弹出窗口仅在执行自动测量后起作用
 * 启用物理尺寸时，&amp;lbrack；物理尺寸&amp;rbrack；在“导出”弹出窗口中的导出分辨率错误
@@ -310,7 +423,7 @@ ht-degree: 0%
 * 悬停时可能不会显示资源预览(&amp;L)；UI&amp;R；
 * &amp;lbrack；UI&amp;rbrack；单击“重置为默认值”按钮可能会破坏某些控件
 * 切换项目时未清除&amp;lbrack；UI&amp;rbrack；错误消息
-* &amp;lbrack；UI&amp;rbrack；确保没有资源时，视口和属性面板中的材质名称为空
+* &amp;lbrack；UI&amp;rbrack；确保在没有资源时，“视口和属性”面板中的材料名称为空
 * &amp;lbrack；UI&amp;rbrack；重置为视点参数的默认值按钮不起作用
 * &amp;lbrack；UI&amp;rbrack；重置为默认值按钮重叠
 * &amp;lbrack；UI&amp;rbrack；取消停靠面板时，某些按钮无法单击
@@ -369,7 +482,7 @@ ht-degree: 0%
 * &amp;lbrack；导出期间的导出&amp;rbrack；崩溃&amp;lbrack；图层&amp;rbrack；绘画有时在以前保存的项目中不起作用
 * 仅更新一个频道时，&amp;lbrack；Layers&amp;rbrack； Sampler有时会更新所有纹理
 * &amp;lbrack；Layers&amp;rbrack；升级到5.0.x后无法在图层堆叠中使用材料混合
-* &amp;lbrack；Layers&amp;rbrack；使用图像到材质(AI)的旧版本更新项目会使材质变为全黑
+* &amp;lbrack；Layers&amp;rbrack；使用早期的图像到材料(AI)版本更新项目会使材料变为全黑
 * &amp;lbrack；Layers&amp;rbrack；尝试导入不受支持的图像时，Sampler会创建一个损坏的图层
 * Python API的&amp;lbrack；脚本编写&amp;rbrack；部分不适用于空项目
 * &amp;lbrack；UI&amp;rbrack；菜单项有时在“文件”菜单中溢出
@@ -394,11 +507,11 @@ ht-degree: 0%
 * &amp;lbrack；2D 视图&amp;rbrack；缩放非正方形图像的侧边时不会跟随鼠标
 * &amp;lbrack；3D 捕捉&amp;rbrack；3D 捕捉在Windows 11 24H2上不起作用
 * 如果在崩溃重建步骤中退出Sampler，则&amp;lbrack；3D 捕捉&amp;rbrack；网格
-* &amp;lbrack；3D视图&amp;rbrack；计算时间有时显示为0毫秒
+* &amp;lbrack；3D 视图&amp;rbrack；计算时间有时显示为0毫秒
 * &amp;lbrack；3D 视图&amp;rbrack；将投影从正交更改为透视时，视口变为灰色
 * 检查GPU功能时在启动时崩溃Application&amp;rbrack；(&amp;L)
 * 安装过程中崩溃Application&amp;rbrack；(&amp;L)
-* 右键单击元数据字段后&amp;lbrack；Application&amp;rbrack；退出时崩溃
+* 右键单击元数据字段后退出时崩溃&amp;lbrack；Application&amp;rbrack；
 * 从操作系统文件资源管理器打开SBSAR时，&amp;lbrack；Application&amp;rbrack；环境光缺失
 * &amp;lbrack；Application&amp;rbrack；在Sampler运行时打开.sbsar会更改纹理拼贴设置
 * &amp;lbrack；Captis&amp;rbrack；某些元数据可能不会在捕获步骤之间传输
@@ -407,9 +520,9 @@ ht-degree: 0%
 * &amp;lbrack；滤镜&amp;rbrack；正常/Height调整滤镜没有图标
 * &amp;lbrack；Layers&amp;rbrack；无法更改图像导入图层中的图像
 * 使用“放大”滤镜时&amp;lbrack；图层&amp;rbrack；崩溃
-* &amp;lbrack；Layers&amp;rbrack；将包含旧图像的项目更新为素材可使素材变为全黑色
+* &amp;lbrack；Layers&amp;rbrack；更新包含旧图像的项目以使材料变为材料
 * &amp;lbrack；渲染&amp;rbrack；在创建资源后立即调整图层堆叠会中断渲染
-* &amp;lbrack；Scripting&amp;rbrack；当项目中没有资源时，“自动保存”插件崩溃
+* &amp;lbrack；Scripting&amp;rbrack；当项目中没有资源时，“自动保存”插件将崩溃
 * 画笔工具栏中缺少画笔大小值(&amp;L)
 * &amp;lbrack；UI&amp;rbrack；更改应用程序语言不会更新主屏幕中的某些标签
 * &amp;lbrack；UI&amp;rbrack；在滑块文本字段中按Esc或Enter将不会失去焦点
@@ -434,7 +547,7 @@ ht-degree: 0%
 * 现在可以直接在3D视图中访问&amp;lbrack；3D 视图&amp;rbrack；查看器设置
 * &amp;lbrack；3D 视图&amp;rbrack；可将渲染快照保存在剪贴板或文件中
 * &amp;lbrack；3D 视图&amp;rbrack；显示网格以可视化场景原点
-* &amp;lbrack；3D视图&amp;rbrack；启用地平面以捕捉阴影和反射
+* &amp;lbrack；3D 视图&amp;rbrack；启用地面平面捕捉阴影和反射
 * &amp;lbrack；3D 视图&amp;rbrack；控制地面平面反射和不透明的程度
 * &amp;lbrack；3D 捕捉&amp;rbrack；在地面上定位网格
 * &amp;lbrack；Application&amp;rbrack；检查应用程序启动时的硬件兼容性
@@ -453,8 +566,8 @@ ht-degree: 0%
 
 **已修复：**
 
-* 无法在macOS上启动对象捕获时，3D 捕捉&amp;rbrack；崩溃
-* &amp;lbrack；Application&amp;rbrack；退出时崩溃
+* 如果无法在macOS上启动对象捕捉，则&amp;lbrack；3D 捕捉&amp;rbrack；崩溃
+* 退出时崩溃&amp;lbrack；应用程序&amp;rbrack；
 * 将资源添加到“项目”面板时，&amp;lbrack；应用程序&amp;rbrack；在退出时挂起
 * &amp;lbrack；除非按Enter，否则无法重命名项目资源(&amp;R)
 * &amp;lbrack；Application&amp;rbrack；还原和重做菜单项在应该禁用时未禁用
@@ -529,7 +642,7 @@ ht-degree: 0%
 * &amp;lbrack；Application&amp;rbrack；3D 捕捉缓存现在存储在单独的子文件夹中
 * 生成式AI&amp;rbrack；图像到纹理(Beta)(&amp;L)
 * 生成式AI&amp;rbrack；文本到图案(Beta)(&amp;L)
-* 生成式AI&amp;rbrack；纹理化文本(Beta)(&amp;L)
+* 生成式AI&amp;rbrack；纹理文本(Beta)(&amp;L)
 * &amp;lbrack；脚本编写&amp;rbrack；资源现在具有“resource”属性
 * &amp;lbrack；脚本编写&amp;rbrack；图层现在具有“output_usages”属性
 
@@ -545,8 +658,8 @@ ht-degree: 0%
 * 导出.sbs/.sbsar文件时，从导入的图像生成的不透明度通道中断(&amp;l)
 * &amp;lbrack；Filters&amp;rbrack； Upscale可以根据其输入图层崩溃
 * &amp;lbrack；生成式AI&amp;rbrack；从服务收到意外结果时可能发生崩溃
-* &amp;lbrack；脚本编写&amp;rbrack；从环境变量自动加载插件时崩溃
-* &amp;lbrack；脚本编写&amp;rbrack；在API中分配输出使用时可能会崩溃
+* &amp;lbrack；从环境崩溃自动加载插件时编写脚本&amp;rbrack；
+* &amp;lbrack；脚本编写&amp;rbrack；通过API分配输出使用时可能的崩溃
 
 ### **4.3.3 EMPANADA**
 
@@ -554,27 +667,27 @@ ht-degree: 0%
 
 **已添加：**
 
-* &amp;lbrack；3D 捕捉&amp;rbrack；后期处理过程中新增高级自动UV参数
+* &amp;lbrack；3D 捕捉&amp;rbrack；后处理期间新增高级自动UV参数
 * &amp;lbrack；滤镜&amp;rbrack；穿孔滤镜：能够反转和更改自定义图案的大小
 
 **已修复：**
 
-* macOS上的&amp;lbrack；3D 捕捉&amp;rbrack；基色可能不正确
-* &amp;lbrack；3D 捕捉&amp;rbrack；处理新版本时崩溃
-* &amp;lbrack；3D 捕捉&amp;rbrack；后处理步骤可能会在macOS上崩溃
+* macOS上的&amp;lbrack；3D 捕捉&amp;rbrack；Base color可能不正确
+* &amp;lbrack；处理新版本时3D 捕捉&amp;rbrack；崩溃
+* &amp;lbrack；3D 捕捉&amp;rbrack；后处理步骤可在macOS上崩溃
 * &amp;lbrack；3D 捕捉&amp;rbrack；网格变换图层可能会导致渲染错误
-* &amp;lbrack；Application&amp;rbrack；在前一个实例仍在导出时启动Sampler时崩溃
+* &amp;lbrack；在前一个实例仍在导出时启动Sampler时的Application&amp;rbrack；崩溃
 * 首次启动时，&amp;lbrack；Application&amp;rbrack； Sampler暂时无响应
-* &amp;lbrack；Export&amp;rbrack；各向异性角度映射不会导出
-* &amp;lbrack；滤镜&amp;rbrack；向图层栈叠中添加布料编织可能导致崩溃
-* &amp;lbrack；Filters&amp;rbrack；向图层栈栈添加浮雕可能会导致崩溃
-* &amp;lbrack；滤镜&amp;rbrack；内容识别填充在使用32位图像时崩溃
-* &amp;lbrack；滤镜&amp;rbrack；浮雕：不能完全覆盖下方图层的不透明度
+* 不导出&amp;lbrack；Export&amp;rbrack；Anisotropy angle映射
+* &amp;lbrack；滤镜&amp;rbrack；向图层堆叠中添加布料编织可能会导致崩溃
+* &amp;lbrack；Filters&amp;rbrack；向图层堆叠添加浮雕可能会导致崩溃
+* 使用32位图像时的&amp;lbrack；滤镜&amp;rbrack；内容识别填充崩溃
+* &amp;lbrack；滤镜&amp;rbrack；浮雕：不会完全覆盖下方图层的不透明度
 * &amp;lbrack；滤镜&amp;rbrack；填充：混合模式在Designer和Painter中不起作用
 * &amp;lbrack；滤镜&amp;rbrack；刺绣：自动颜色选择损坏
 * &amp;lbrack；Preferences&amp;rbrack；防止为3D 捕捉缓存设置不受支持的路径
 * &amp;lbrack；Preferences&amp;rbrack； “正常格式”首选项不起作用
-* &amp;lbrack；Scripting&amp;rbrack； Asset.export_material的通道参数区分大小写
+* &amp;lbrack；Scripting&amp;rbrack； Asset.export_channels的材料参数区分大小写
 
 ### **4.3.2 EMPANADA**
 
@@ -592,8 +705,8 @@ ht-degree: 0%
 
 * 批量生成蒙版时无法访问图像文件时的崩溃(&amp;lbrack；3D 捕捉)&amp;rbrack；
 * &amp;lbrack；Export&amp;rbrack；导出带有“裁剪”或相对于输入材料层的策略会产生无效结果
-* &amp;lbrack；Layers&amp;rbrack；渲染图层栈栈时发生罕见崩溃
-* &amp;lbrack；Filters&amp;rbrack；刺绣 — 修复在MacOS上使用素材输入时出现的问题
+* 渲染图层堆叠时出现崩溃(&amp;lbrack；Layers&amp;rbrack；)
+* &amp;lbrack；Filters&amp;rbrack；刺绣 — 修复在MacOS上使用材料输入时出现的问题
 * &amp;lbrack；滤镜&amp;rbrack；风格化 — 支持纹理生成器
 * &amp;lbrack；滤镜&amp;rbrack；模式 — 修复参数命名
 * &amp;lbrack；Localization&amp;rbrack； “另存为……” 在硬件信息窗口中，“帮助”菜单下的菜单未本地化
@@ -628,7 +741,7 @@ ht-degree: 0%
 * &amp;lbrack；图层&amp;rbrack；使用创建模板后选择最相关的图层
 * &amp;lbrack；Layers&amp;rbrack；现在可以使用“高级参数”组中的滑块调整位置构件
 * &amp;lbrack；Export&amp;rbrack；在队列中显示百分比，而不是原始数字
-* &amp;lbrack；互操作性&amp;rbrack；在发送到Painter时，不透明度通道现在被识别为Alpha通道
+* &amp;lbrack；互操作性&amp;rbrack；不透明度通道现在在发送到Painter时识别为Alpha 通道
 * &amp;lbrack；用于显示和保存硬件信息的Application&amp;rbrack；新建对话框
 * &amp;lbrack；Application&amp;rbrack；用于更改每个项目的默认Height比例的新首选项
 * &amp;lbrack；Application&amp;rbrack；改进过时资源的显示方式
@@ -641,11 +754,11 @@ ht-degree: 0%
 
 **已修复：**
 
-* &amp;lbrack；2D视图&amp;rbrack；鼠标滚轮缩放在244%处被阻止
+* &amp;lbrack；2D 视图&amp;rbrack；鼠标滚轮缩放在244%处被阻止
 * 初始化图形API时在启动时崩溃&amp;lbrack；Application&amp;rbrack；
 * 如果项目名称包含#字符，&amp;lbrack；Application&amp;rbrack；崩溃
 * 打开旧项目时可能崩溃的&amp;lbrack；Application&amp;rbrack；
-* &amp;lbrack；Application&amp;rbrack；重新打开当前项目会导致崩溃
+* &amp;lbrack；Application&amp;rbrack；重新打开当前项目可能会导致崩溃
 * &amp;lbrack；Application&amp;rbrack；某些项目更改未注册，如果未保存，在关闭项目时将会丢失且不发出警告
 * &amp;lbrack；使用多个同名文件时出现Export&amp;rbrack； .sbs/.sbsar导出问题
 * &amp;lbrack；导出&amp;rbrack；导出的灰度图像.sbs/.sbsar 文件的色彩空间不正确
@@ -664,7 +777,7 @@ ht-degree: 0%
 **已添加：**
 
 * &amp;lbrack；3D 捕捉&amp;rbrack；3D 捕捉在Windows上的速度现在提高了5%到10%
-* &amp;lbrack；3D 捕捉&amp;rbrack；在抽取前改善网格清理
+* &amp;lbrack；3D 捕捉&amp;rbrack；改进抽取前的网格清理
 * &amp;lbrack；引擎&amp;rbrack；将Substance 引擎更新到9.0.3版
 * &amp;lbrack；Layers&amp;rbrack；内容识别填充：上游更新、各种用例修复和Linux支持
 
@@ -673,26 +786,26 @@ ht-degree: 0%
 * &amp;lbrack；3D 捕捉&amp;rbrack；在对齐后单击“返回”再单击“下一步”不会更新点云
 * &amp;lbrack；3D 捕捉&amp;rbrack；添加到项目后显示有孔的网格
 * 在3D 捕捉后退出全屏模式时&amp;lbrack；Application&amp;rbrack；崩溃
-* &amp;lbrack；应用程序&amp;rbrack；使用精心编制的图像文件时崩溃
+* 包含精心编制的图像文件的&amp;lbrack；应用程序&amp;rbrack；崩溃
 * &amp;lbrack；Application&amp;rbrack；如果退出Sampler时位于“所有库”中，则“资源”面板在重新启动时将为空
 * 导出材料时出现&amp;lbrack；Application&amp;rbrack；内存泄漏
 * &amp;lbrack；Application&amp;rbrack；打开使用以前Sampler版本保存的项目可能会导致崩溃
 * &amp;lbrack；Application&amp;rbrack；无法转换3D网格时的潜在崩溃
 * &amp;lbrack；在Sampler运行时打开.sbsar时的Application&amp;rbrack；静音崩溃
 * 导出具有自定义用途的.sbs/.sbsar 文件时，导出&amp;rbrack；崩溃
-* &amp;lbrack；Export&amp;rbrack；导出的正常映射始终DirectX，无论用户如何设置
-* &amp;lbrack；Export&amp;rbrack；在macos上将3D对象导出为FBX文件不起作用
+* &amp;lbrack；Export&amp;rbrack；导出的法线图始终DirectX，无论用户设置如何
+* &amp;lbrack；Export&amp;rbrack；在macos上将3D对象导出到FBX文件不起作用
 * &amp;lbrack；Export&amp;rbrack；将带有刺绣滤镜的图层堆叠导出为.sbs/.sbsar 文件时出现不一致
 * &amp;lbrack；Export&amp;rbrack；有时无法导出.sbs/.sbsar文件
-* &amp;lbrack；Export&amp;rbrack；导出.sbs/.sbsar文件图像时，有时没有正确的位深度
+* &amp;lbrack；Export&amp;rbrack；导出.sbs/.sbsar 文件图像时，有时没有正确的位深度
 * &amp;lbrack；Layers&amp;rbrack；使“飞溅”图层不可见会改为渲染其第一个子图层
-* 在亮度/对比度图层中加载蒙版时，图层&amp;rbrack；崩溃(&amp;L)
+* 在“亮度/对比度”图层中加载蒙版时，图层崩溃(&amp;L)
 * 删除图层后显示误导性错误消息(&amp;L)
-* Lbrack；Layers&amp;rbrack；降级资源时可能会崩溃(&amp;L)
+* &amp;lbrack；Layers&amp;rbrack；降级资源时可能的崩溃
 * &amp;lbrack；Layers&amp;rbrack；某些输出未连接到输入，除非在“通道设置”面板中强制使用
 * &amp;lbrack；物理尺寸&amp;rbrack；参考图层下拉菜单可能会错误地重置
 * &amp;lbrack；UI&amp;rbrack；导入模板信息图标需要更新
-* &amp;lbrack；UI&amp;rbrack；视口快捷键提示每次视口布局更改时都会出现
+* &amp;lbrack；UI&amp;rbrack；每次视口布局更改时都会出现视口快捷键提示
 
 ### **4.2.1多拉亚基**
 
@@ -748,39 +861,39 @@ ht-degree: 0%
 * &amp;lbrack；材料创建模板&amp;rbrack；显示导入的图像大小
 * &amp;lbrack；材料创建模板&amp;rbrack；在某些导入的图像无法使用时提供反馈
 * &amp;lbrack；材料创建模板&amp;rbrack；图像大小不一致时发出警告
-* &amp;lbrack；材质创建模板&amp;rbrack；新警告和工具提示
-* &amp;lbrack；图层&amp;rbrack；显示图层栈栈中图层的分辨率
+* &amp;lbrack；材料创建模板&amp;rbrack；新警告和工具提示
+* &amp;lbrack；图层&amp;rbrack；显示图层堆叠中图层的分辨率
 * &amp;lbrack；图层&amp;rbrack；图层计算分辨率现在可以设置为“文档大小”或“输入大小”
-* layers&amp;rbrack；在图层栈栈中显示图层分辨率(&amp;L)
+* &amp;lbrack；图层&amp;rbrack；在图层堆叠中显示图层分辨率
 * &amp;lbrack；Layers&amp;rbrack；在适用时将图层分辨率策略切换为“文档”或“图层输入”
 * &amp;lbrack；Layers&amp;rbrack；手动添加“放大”滤镜时警告用户并提供一些文档
 * &amp;lbrack；Layers&amp;rbrack；在线性放大时警告用户，并建议改用“放大”滤镜
-* &amp;lbrack；图层&amp;rbrack；现在可以更快地取消计算图像到材质(AI)图层，以便缩短调整图层栈栈时的渲染时间
-* &amp;lbrack；Layers&amp;rbrack；现在可以更快地取消计算放大图层，以缩短调整图层栈栈时的渲染时间
+* 现在可以更快地取消&amp;lbrack；Layers&amp;rbrack；计算图像到材料(AI)图层，以缩短微调图层堆叠时的渲染时间
+* &amp;lbrack；Layers&amp;rbrack；现在可以更快地取消计算放大图层，以缩短微调图层堆叠时的渲染时间
 * &amp;lbrack；Export&amp;rbrack；允许覆盖导出纹理的分辨率
 * &amp;lbrack；Export&amp;rbrack；导出列表的通道现在已排序
 * &amp;lbrack；Export&amp;rbrack；在要导出的通道列表中显示通道分辨率
 * &amp;lbrack；Application&amp;rbrack；用于启用或禁用GPU加速神经网络的新首选项
 * &amp;lbrack；UI&amp;rbrack；改进的分辨率下拉菜单
-* &amp;lbrack；UI&amp;rbrack；用于网格变换、网格后期处理和编织滤镜的新图标
+* &amp;lbrack；UI&amp;rbrack；用于变换、网格后期处理和编织滤镜的新图标
 * &amp;lbrack；UI&amp;rbrack；将“共享”面板重命名为“导出”
 * &amp;lbrack；脚本编写&amp;rbrack；将图层输出分辨率支持添加到导出API
 * &amp;lbrack；Scripting&amp;rbrack；为图像导入API添加了裁剪、放大和文档大小
 * 加载；上线&amp;加载；新教程(&amp;L)
 * &amp;lbrack；入门&amp;rbrack；更新欢迎和新增功能屏幕内容
-* &amp;lbrack；Engine&amp;rbrack；将Substance 引擎更新到版本9.0.1
+* &amp;lbrack；引擎&amp;rbrack；将Substance 引擎更新到9.0.1版
 
 **已修复：**
 
 * &amp;lbrack；3D 捕捉&amp;rbrack；改进对齐方式设置参数中的精度选项命名
 * &amp;lbrack；Application&amp;rbrack；导入16维度的非倍数图像可能会导致崩溃
-* 在“项目”面板中复制资源时&amp;lbrack；Application&amp;rbrack；崩溃
-* 在“项目”面板中切换资源时&amp;lbrack；Application&amp;rbrack；崩溃
+* 在“项目”面板中复制资源时崩溃(&amp;lbrack；Application&amp;rbrack；)
+* 在“项目”面板中切换资源时崩溃Application&amp;rbrack；
 * 为Snow滤镜绘制自定义蒙版时&amp;lbrack；Content&amp;rbrack；无法正常工作
-* &amp;lbrack；公开的参数&amp;rbrack；在切换材质时公开的参数更改可能会丢失
-* &amp;lbrack；互操作性&amp;rbrack；从“导出”面板发送材料可能会导致崩溃
-* 从单个图像输入切换到材质输入时，&amp;lbrack；图层&amp;rbrack；内容识别填充停止计算
-* &amp;lbrack；图层&amp;rbrack；复制包含素材的环境光后崩溃
+* 切换材料时，&amp;lbrack；公开参数&amp;rbrack；公开参数更改可能会丢失
+* &amp;lbrack；互操作性&amp;rbrack；从导出面板发送材料可能会导致崩溃
+* 从单个图像输入切换到材料输入时，&amp;lbrack；图层&amp;rbrack；内容识别填充停止计算
+* 复制包含材料的环境光后的&amp;lbrack；图层&amp;rbrack；崩溃
 * 如果重命名了图像文件，&amp;lbrack；图层&amp;rbrack；图像导入图层在“属性”面板中显示错误的图像名称
 * &amp;lbrack；Layers&amp;rbrack；有时会在非活动图层上显示旋转器
 * &amp;lbrack；Layers&amp;rbrack；有时在图像导入图层中更改图像的输出使用方式不起作用
@@ -818,27 +931,27 @@ ht-degree: 0%
 * &amp;lbrack；调整定界框时3D 捕捉&amp;rbrack；渲染出错
 * &amp;lbrack；3D 捕捉&amp;rbrack；在3D 捕捉后期处理期间在版本之间切换和切换渲染选项时速度缓慢
 * 在3D 捕捉后处理步骤期间在版本之间切换有时会中断(&amp;lbrack；3D 捕捉(&amp;rbrack)
-* Lbrack；Application&amp;rbrack；启动时崩溃
-* 复制重命名的材质时&amp;lbrack；Application&amp;rbrack；崩溃
-* &amp;lbrack；Application&amp;rbrack；打开旧版.alch项目（不带其依赖项文件夹）时崩溃
-* &amp;lbrack；Application&amp;rbrack；在插入/拔出屏幕、计算机进入睡眠状态或远程访问时崩溃
-* &amp;lbrack；应用程序崩溃&amp;rbrack；与非持久性资产管理相关的崩溃和内存泄漏
-* &amp;lbrack；Export&amp;rbrack；应禁用为嵌入或引用纹理的3D对象文件类型选择材质格式
-* &amp;lbrack；导出&amp;rbrack；在3D对象导出期间发生错误时崩溃
-* 导出.sbs/.sbsar文件时&amp;lbrack；Export&amp;rbrack；崩溃
-* &amp;lbrack；Export&amp;rbrack；在导入具有相同标签但文件名不同的自定义预设时崩溃
-* &amp;lbrack；Export&amp;rbrack；将环境光导出到.sbs/.sbsar文件有时不起作用
+* 启动时崩溃&amp;lbrack；应用程序&amp;rbrack；
+* 复制重命名的材料时崩溃(&amp;L)
+* &amp;lbrack；打开旧版.alch项目（不带其依赖项文件夹）时崩溃Application&amp;rbrack；
+* 插拔/拔出屏幕、计算机进入睡眠状态或远程访问时崩溃&amp;lbrack；Application&amp;rbrack；
+* &amp;lbrack；与非持久性资产管理相关的Application&amp;rbrack；崩溃和内存泄漏
+* &amp;lbrack；Export&amp;rbrack；为嵌入或引用材料的3D对象文件类型选择纹理应禁用
+* &amp;lbrack；导出&amp;rbrack；崩溃3D对象导出过程中出错的情况
+* 导出.sbs/.sbsar 文件时导出&amp;lbrack；崩溃
+* 导入具有相同标签但不具有相同文件名的自定义预设时，导出&amp;rbrack；崩溃
+* &amp;lbrack；Export&amp;rbrack；将环境光导出为.sbs/.sbsar 文件有时不起作用
 * &amp;lbrack；Export&amp;rbrack； Gltf/Glb导出为base64中的纹理编码
 * 重新聚焦时，&amp;lbrack；Export&amp;rbrack；名称文本字段不起作用
 * 将图像导出到材料（AI驱动）图层到.sbs/.sbsar 文件时，&amp;lbrack；Export&amp;rbrack；保留拼贴不起作用
 * &amp;lbrack；Export&amp;rbrack；导出gltf并替换文件时，要替换的文件列表不正确
-* &amp;lbrack；公开的参数&amp;rbrack；随机植入在导出的.sbs/.sbsar文件中不起作用
-* &amp;lbrack；Layers&amp;rbrack；内容识别填充有时会在第二次添加时崩溃
-* &amp;lbrack；Layers&amp;rbrack；计算图层栈栈时崩溃
-* &amp;lbrack；图层&amp;rbrack；图像到材质(AI)磁盘缓存不起作用
-* &amp;lbrack；图层&amp;rbrack；调整图层时可能崩溃
+* &amp;lbrack；公开参数&amp;rbrack；随机植入在导出的.sbs/.sbsar文件中不起作用
+* &amp;lbrack；Layers&amp;rbrack；内容识别填充有时在第二次添加时崩溃
+* 计算图层堆叠时崩溃&amp;lbrack；图层&amp;rbrack；
+* &amp;lbrack；图层&amp;rbrack；图像到材料(AI)磁盘缓存不起作用
+* &amp;lbrack；调整图层时图层的&amp;rbrack；可能的崩溃
 * 回栈；性能&amp;回栈；内存泄漏(&amp;L)
-* &amp;lbrack；保存项目时项目&amp;rbrack；崩溃
+* 保存项目时崩溃&amp;lbrack；项目&amp;rbrack；
 * &amp;lbrack；Project&amp;rbrack；在一行中导入同一项目两次会复制资源
 * &amp;lbrack；UI&amp;rbrack；仅带图标的圆角按钮无法正确渲染
 
@@ -849,29 +962,29 @@ ht-degree: 0%
 **已添加：**
 
 * 标记；内容标记；新建刺绣滤镜(&amp;R)
-* 标记；内容标记；新建绘画变形滤镜(&amp;R)
+* &amp;lbrack；Content&amp;rbrack；新绘画变形滤镜
 * &amp;lbrack；UI&amp;rbrack；在“文件”菜单中添加导出选项
 * 现在可在对齐步骤中使用&amp;lbrack；3D 捕捉&amp;rbrack；后退按钮
 * &amp;lbrack；3D 捕捉&amp;rbrack；图像处理JPEGEXIF方向
-* &amp;lbrack；3D 捕捉&amp;rbrack；脚本 — 新dataset_info.camera属性
+* &amp;lbrack；3D 捕捉&amp;rbrack；脚本 — 新dataset_info.相机属性
 * &amp;lbrack；3D 捕捉&amp;rbrack；添加Linux支持（请参阅文档）
 * &amp;lbrack；3D 捕捉&amp;rbrack；验证导入图像的读取权限
-* 教程&amp;lbrack；上线&amp;rbrack；学习 — 2个新教程（“刺绣”和“绘画变形”）
+* 教程&amp;lbrack；上线&amp;rbrack；学习 — 2个新教程（刺绣和绘画变形）
 * &amp;lbrack；载入&amp;rbrack；更新了新增内容
 
 **已修复：**
 
 * &amp;lbrack；3D 捕捉&amp;rbrack；更改版本时保持相机位置
 * &amp;lbrack；3D 捕捉&amp;rbrack；将对象的所有组合并为一个组
-* &amp;lbrack；3D 捕捉&amp;rbrack；重命名的生成网格到原始网格中
-* &amp;lbrack；Application&amp;rbrack；尝试生成不存在的图像的缩略图时崩溃
+* &amp;lbrack；3D 捕捉&amp;rbrack；将生成的网格重命名为“原稿”
+* 尝试生成不存在的图像的缩略图时崩溃(&amp;lbrack；Application&amp;rbrack；)
 * 资源回收箱图标在资源面板中不执行任何操作(&amp;L)
-* &amp;lbrack；Content&amp;rbrack；更新带有材质槽的过滤器无法按预期工作
-* &amp;lbrack；Export&amp;rbrack；导出具有特定滤镜的资源时可能会崩溃
+* &amp;lbrack；Content&amp;rbrack；使用材料插槽更新筛选器无法按预期工作
+* &amp;lbrack；Export&amp;rbrack；导出具有特定过滤器的资源时可能发生的崩溃
 * &amp;lbrack；导出&amp;rbrack； SBS/SBSAR导出 — 图像导入图层优先于图像参数
 * &amp;lbrack；Export&amp;rbrack； UE4 Export预设不适用于PNG
-* &amp;lbrack；Layers&amp;rbrack；从OS资源管理器中同时删除素材和滤镜时崩溃
-* &amp;lbrack；Layers&amp;rbrack；在使用任何图像文件拖动任何SBSAR文件时崩溃
+* 从操作系统资源管理器中同时删除材料和过滤器时&amp;lbrack；图层&amp;rbrack；崩溃
+* 拖动带有任何图像文件的任何Sbsar 文件时&amp;lbrack；图层&amp;rbrack；崩溃
 * &amp;lbrack；图层&amp;rbrack；刺绣不透明度通道可以是全白色
 * 在Linux上，默认显示中文语言(&amp;L)
 * &amp;lbrack；Performance&amp;rbrack；修复了从资源中删除图层时的内存问题
@@ -886,7 +999,7 @@ ht-degree: 0%
 
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；形状光Widget无法在球面投影模式下工作
-* &amp;lbrack；互操作性&amp;rbrack；发送给Stager的位移的素材将失去位移控制
+* 发送给Stager的位移的&amp;lbrack；互操作性&amp;rbrack；材料将失去位移控制
 
 ### 4.0.2香蕉
 
@@ -964,7 +1077,7 @@ ht-degree: 0%
 * 如果微调下方的图层，&amp;lbrack；图层&amp;rbrack；内容识别填充可能会卡住
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；形状光Widget无法在球面投影模式下工作
-* &amp;lbrack；互操作性&amp;rbrack；发送给Stager的位移的素材将失去位移控制
+* 发送给Stager的位移的&amp;lbrack；互操作性&amp;rbrack；材料将失去位移控制
 
 ### 4.0.0香蕉
 
@@ -1025,12 +1138,12 @@ ht-degree: 0%
 
 **已知问题：**
 
-* &amp;lbrack；3D 捕捉&amp;rbrack；使用蒙版时，纹理投影可能会损坏
+* &amp;lbrack；3D 捕捉&amp;rbrack；使用蒙版时，纹理投影可能已损坏
 * 如果变换中的缩放比例太小，则对象上可能会出现小的伪影(&amp;lbrack；3D 捕捉)(&amp;r)
-* &amp;lbrack；3D 捕捉&amp;rbrack；导出的网格可能非常小。 重置网格变换的比例并重新导出
+* &amp;lbrack；3D 捕捉&amp;rbrack；导出的网格可能非常小。 重置变换的比例并重新导出
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；形状光Widget无法在球面投影模式下工作
-* &amp;lbrack；互操作性&amp;rbrack；发送给Stager的位移的素材将失去位移控制
+* 发送给Stager的位移的&amp;lbrack；互操作性&amp;rbrack；材料将失去位移控制
 
 ## 版本3
 
@@ -1051,35 +1164,35 @@ ht-degree: 0%
 
 * 导出.lbrack；引用缺失图像的。sbsar 文件时导出&amp;rbrack；崩溃
 * 导出引用损坏图像文件的资源时，导出&amp;rbrack；崩溃
-* &amp;lbrack；导出&amp;rbrack；导出带有刺绣图层的.sbsar文件时生成灰色素材
-* &amp;lbrack；导出&amp;rbrack；将素材导出为.sbs/sbsar文件可以生成完全透明的素材
-* &amp;lbrack；Export&amp;rbrack； Normal Format参数未在.sbs/.sbsar文件中正确显示
-* &amp;lbrack；导出&amp;rbrack；引用.svg文件的图层栈栈的Sbs/sbsar导出被破坏
+* &amp;lbrack；导出&amp;rbrack；导出带有刺绣图层的。sbsar 文件时产生灰色材料
+* &amp;lbrack；导出&amp;rbrack；将材料导出为.sbs/sbsar 文件可以生成完全透明的材料
+* &amp;lbrack；Export&amp;rbrack； Normal Format参数未在.sbs/.sbsar文件中正确公开
+* 引用.svg文件的图层堆叠的&amp;lbrack；Export&amp;rbrack； Sbs/sbsar导出被破坏
 * &amp;lbrack；导出&amp;rbrack；变换图层未正确导出/已更新的Enscape — 重新导出预设
-* &amp;lbrack；公开的参数&amp;rbrack；删除包含公开的参数的图层时崩溃
-* &amp;lbrack；公开参数&amp;rbrack；更新图层栈栈中的过时图层可能会导致公开参数的列表损坏
-* 仍应导出不应导出的公开参数(&amp;L)
-* &amp;lbrack；公开参数&amp;rbrack；删除图层时删除混合滤镜不会取消公开其参数
+* &amp;lbrack；公开参数&amp;rbrack；删除包含公开参数的图层时的崩溃
+* &amp;lbrack；公开参数&amp;rbrack；更新图层堆叠中的过时图层可能会导致公开参数列表损坏
+* &amp;lbrack；仍应导出不应导出的公开参数&amp;rbrack；参数
+* &amp;lbrack；公开参数&amp;rbrack；删除图层时删除混合滤镜不会取消显示其参数
 * &amp;lbrack；公开参数&amp;rbrack；文本参数中断.sbs/.sbsar导出
-* 将图层栈栈放到另一个图层栈栈中时&amp;lbrack；图层崩溃(&amp;R)
-* &amp;lbrack；Layers&amp;rbrack；无法加载筛选器时崩溃
+* 将图层堆叠放入其他图层堆叠时&amp;lbrack；Layers&amp;rbrack；崩溃
+* &amp;lbrack；未能加载滤镜时的图层&amp;rbrack；崩溃
 * 重置图像字段时&amp;lbrack；Layers&amp;rbrack；无法重新加载上一个图像
 * &amp;lbrack；图层&amp;rbrack；无法撤消/重做变换工具更改
-* 单击“复位所有设置”后&amp;lbrack；图层仿制图章图层卡住(&amp;R)
+* 单击“重置所有设置”后，&amp;lbrack；图层&amp;rbrack；仿制图章图层卡住
 * &amp;lbrack；Layers&amp;rbrack；使用任何重置按钮都会防止在“图像”字段中绘制
 * &amp;lbrack；Layers&amp;rbrack； “重置”按钮不清除“图像”字段中的绘图蒙版
 * &amp;lbrack；Layers&amp;rbrack； “图像”字段中的“重置”按钮在用户已绘制某些内容的情况下不起作用
 * 使用画笔工具时，&amp;lbrack；图层渲染缓存不起作用(&amp;R)
 * 已删除的图层仍可在“属性”面板中显示(&amp;L)
-* 在项目资源之间切换时，&amp;lbrack；图层&amp;rbrack；图层计算可能会停滞
+* 在项目资源之间切换时，&amp;lbrack；图层&amp;rbrack；图层计算可能会停止
 * &amp;lbrack；Project&amp;rbrack；有时，Sampler无法从磁盘打开项目
-* &amp;lbrack；2D视图&amp;rbrack；2D视图始终默认为材质输出
+* &amp;lbrack；2D 视图&amp;rbrack；2D 视图始终默认为材料输出
 
 **已知问题：**
 
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；形状光Widget无法在球面投影模式下工作
-* &amp;lbrack；互操作性&amp;rbrack；发送给Stager的位移的素材将失去位移控制
+* 发送给Stager的位移的&amp;lbrack；互操作性&amp;rbrack；材料将失去位移控制
 
 ### 3.4.0阿兰奇尼
 
@@ -1089,7 +1202,7 @@ ht-degree: 0%
 
 * &amp;lbrack；公开参数&amp;rbrack；新公开参数面板
 * &amp;lbrack；公开参数&amp;rbrack；参数悬停时的新建按钮可在“属性”面板中公开和取消公开参数
-* &amp;lbrack；公开参数&amp;rbrack；新增右键单击参数上下文菜单，以从“属性”面板公开和取消公开参数
+* &amp;lbrack；公开参数&amp;rbrack；新增右键单击参数上下文菜单，以从“属性”面板中公开和取消公开参数
 * 公开参数面板中列出了&amp;lbrack；公开参数&amp;rbrack；公开参数
 * &amp;lbrack；公开参数&amp;rbrack；色点和色盘添加到多个位置以轻松识别公开参数
 * 可以在公开参数面板中编辑&amp;lbrack；公开参数&amp;rbrack；参数标签
@@ -1129,11 +1242,11 @@ ht-degree: 0%
 * 在MacOS上关闭时，应用程序可能挂起(&amp;L)
 * &amp;lbrack；Application&amp;rbrack；在打开颜色对话框的情况下保存不会保存其更改
 * &amp;lbrack；导出时，Export&amp;rbrack；使用命名约定不正确
-* &amp;lbrack；Layers&amp;rbrack；将素材放到滤镜之上可能会崩溃
-* &amp;lbrack；图层&amp;rbrack；更新过时的图层栈栈可能会更新不相关的图层栈栈
+* &amp;lbrack；Layers&amp;rbrack；将材料放到滤镜上可能会崩溃
+* &amp;lbrack；Layers&amp;rbrack；更新过期图层堆叠可能会更新不相关的图层堆叠
 * &amp;lbrack；导出元数据&amp;rbrack；空字段
 * &amp;lbrack；Metadata&amp;rbrack；当只有一个元数据项时，用户界面允许您尝试对其重新排序
-* &amp;lbrack；Project&amp;rbrack；计算在复制材质后永不结束
+* &amp;lbrack；Project&amp;rbrack；计算在复制材料后永不结束
 * &amp;lbrack；初始项目保存后复制项目资源(&amp;R)
 * &amp;lbrack；切换资源时，项目和rbrack；不必要的计算
 * &amp;lbrack；渲染&amp;rbrack；某些图层堆叠在删除图层后无法正确渲染
@@ -1146,7 +1259,7 @@ ht-degree: 0%
 
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；形状光Widget无法在球面投影模式下工作
-* &amp;lbrack；互操作性&amp;rbrack；发送给Stager的位移的素材将失去位移控制
+* 发送给Stager的位移的&amp;lbrack；互操作性&amp;rbrack；材料将失去位移控制
 
 ### 3.3.2祖基尼
 
@@ -1164,7 +1277,7 @@ ht-degree: 0%
 
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；形状光Widget无法在球面投影模式下工作
-* &amp;lbrack；互操作性&amp;rbrack；发送给Stager的位移的素材将失去位移控制
+* 发送给Stager的位移的&amp;lbrack；互操作性&amp;rbrack；材料将失去位移控制
 
 ### 3.3.1祖基尼
 
@@ -1173,7 +1286,7 @@ ht-degree: 0%
 **已添加：**
 
 * 支持&amp;lbrack；Application&amp;rbrack；本机Apple silicon (M1)
-* &amp;lbrack；UI&amp;rbrack；新快捷键“C”键可在2D视图中循环切换通道
+* &amp;lbrack；UI&amp;rbrack；新快捷键“C”键可在2D 视图中循环切换声道
 * 用于在画笔工具栏中编辑灰度颜色值的数字字段(&amp;L)&amp;R)
 
 **已修复：**
@@ -1182,17 +1295,17 @@ ht-degree: 0%
 * &amp;lbrack；Performance&amp;rbrack；提高内存消耗
 * 启用该功能时可能缺少&amp;lbrack；物理尺寸&amp;rbrack；物理尺寸信息
 * 按Alt键时，&amp;lbrack；UI&amp;rbrack；鼠标滚动有时无法按预期工作
-* 打开保存的项目时，&amp;lbrack；Application&amp;rbrack；应用程序可能会崩溃
-* &amp;lbrack；Application&amp;rbrack；在拖放多个图像并在“材质创建模板”窗口中使用“纹理导入”时崩溃
-* 保存包含自定义筛选器的项目时&amp;lbrack；Application&amp;rbrack；可能发生崩溃
+* 打开保存的项目时，应用程序可能崩溃(&amp;l)
+* 拖放多个图像并在“材料创建模板”窗口中使用纹理导入时&amp;lbrack；Application&amp;rbrack；崩溃
+* 保存包含自定义筛选器的项目时可能崩溃的&amp;lbrack；Application&amp;rbrack；
 * &amp;lbrack；Application&amp;rbrack；切换应用程序时， Control键状态有时会丢失
-* 重命名本地文件夹时资源崩溃(&amp;L)
+* 重命名本地文件夹时崩溃资源(&amp;L)
 
 **已知问题：**
 
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；形状光Widget无法在球面投影模式下工作
-* &amp;lbrack；互操作性&amp;rbrack；发送给Stager的位移的素材将失去位移控制
+* 发送给Stager的位移的&amp;lbrack；互操作性&amp;rbrack；材料将失去位移控制
 
 ### 3.3.0祖基尼
 
@@ -1201,49 +1314,49 @@ ht-degree: 0%
 **已添加：**
 
 * &amp;lbrack；Content&amp;rbrack；新内容识别填充滤镜（Windows和Mac）
-* &amp;lbrack；内容识别填充处理图像、PBR素材和环境光照
-* &amp;lbrack；Content&amp;rbrack；将“保留拼贴”参数添加到图像到材质（AI驱动）
-* &amp;lbrack；Content&amp;rbrack；“透视变换”滤镜可以在其四个点之间显示网格
+* &amp;lbrack；Content&amp;rbrack；内容识别填充处理图像、PBR材料和环境光
+* &amp;lbrack；Content&amp;rbrack；将“保留拼贴”参数添加到图像到材料（采用AI技术）
+* &amp;lbrack；Content&amp;rbrack；变换筛选器可以显示其四个点之间的网格
 * &amp;lbrack；互操作性&amp;rbrack；将材料发送到Adobe Substance 3D Stager
-* &amp;lbrack；工具&amp;rbrack；调整变换或裁剪工具大小时按Ctrl键使变换居中
-* 调整变换或裁剪工具大小时，按住Shift键锁定与正方形的比例(&amp;L)
+* &amp;lbrack；工具&amp;rbrack；在调整“变换”或“裁剪”工具的大小时按Ctrl键使变换居中
+* 调整变换工具或裁剪工具大小时，按住Shift键锁定与正方形的比率(&amp;L)
 * &amp;lbrack；工具&amp;rbrack；仿制图章光标可预览要盖印的内容
-* &amp;lbrack；工具&amp;rbrack；使用仿制图章时预览橡皮擦光标中的原始内容
-* 按住Ctrl键并单击&amp;lbrack；工具&amp;rbrack；可在仿制图章图层中创建新的图章
+* 使用仿制图章时&amp;lbrack；Tools&amp;rbrack；预览橡皮擦光标中的原始内容
+* &amp;lbrack；工具&amp;rbrack；按住Ctrl键并单击可在“仿制图章”图层中创建新的图章
 * &amp;lbrack；工具&amp;rbrack；连续仿制图章现在分组到单个图层中
 * 画笔；工具&amp;Rbrack；画笔工具栏UI改进(&amp;L)
 * &amp;lbrack；工具&amp;rbrack；画笔工具栏位置在会话期间保持不变
 * 按轴新建画笔拼贴选项(&amp;L)；工具(&amp;R)
-* &amp;lbrack；工具&amp;rbrack；在绘画时隐藏/显示2D视图上的叠加
+* &amp;lbrack；工具&amp;rbrack；在绘画时隐藏/显示2D 视图上的叠加
 * &amp;lbrack；工具&amp;rbrack；新快捷键“X”键，用于在画笔和橡皮擦之间切换
-* &amp;lbrack；工具&amp;rbrack；新建快捷键“&amp;lbrack；”“&amp;rbrack；”以更改画笔大小
-* &amp;lbrack；工具&amp;rbrack；新快捷键“E”键用于切换橡皮擦
+* &amp;lbrack；Tools&amp;rbrack；新建快捷键，“&amp;lbrack；”“&amp;rbrack；”以更改画笔大小
+* &amp;lbrack；Tools&amp;rbrack；新快捷键“E”键，用于切换橡皮擦
 * 创建环境光时新建球面投影模式(&amp;lbrack；2D 视图(&amp;r)
-* 球面投影模式支持&amp;lbrack；2D视图&amp;rbrack；画笔工具
-* 球面投影模式支持&amp;lbrack；2D视图&amp;rbrack；位置工具
-* 球面投影模式支持&amp;lbrack；2D视图&amp;rbrack；撤消/重做
-* &amp;lbrack；2D视图&amp;rbrack；在球面投影中，设置默认位置以查看环境中心
-* &amp;lbrack；2D视图&amp;rbrack；新的曝光控制
+* 球面投影模式支持&amp;lbrack；2D 视图&amp;rbrack；画笔工具
+* 球面投影模式支持&amp;lbrack；2D 视图&amp;rbrack；位置工具
+* 球面投影模式支持&amp;lbrack；2D 视图&amp;rbrack；撤消/重做
+* &amp;lbrack；2D 视图&amp;rbrack；在球面投影中，设置默认位置以查看环境中心
+* 打包；2D 视图&amp;打包；新的曝光控制(&amp;R)
 * &amp;lbrack；UI&amp;rbrack；在“属性”面板中，图像微调显示内容源（图像或来自图层）
-* &amp;lbrack；UI&amp;rbrack；改进了图层/素材输出下拉背景
-* &amp;lbrack；UI&amp;rbrack；分辨率信息在2D视图中的新位置
+* &amp;lbrack；UI&amp;rbrack；改进了图层/材料输出下拉背景
+* &amp;lbrack；UI&amp;rbrack；分辨率信息在2D 视图中的新位置
 * &amp;lbrack；UI&amp;rbrack；包含3D视图导航控件快捷键的新工具提示
 * &amp;lbrack；UI&amp;rbrack；带有画笔控件的新工具提示
 * &amp;lbrack；UI&amp;rbrack；带有投影导航控件快捷键的新工具提示
-* &amp;lbrack；复合滤镜&amp;rbrack；复合滤镜处理变化以处理图像、PBR素材和环境光
+* &amp;lbrack；复合滤镜&amp;rbrack；复合滤镜处理变化来处理图像、PBR材料和环境光
 * &amp;lbrack；复合滤镜&amp;rbrack；调整顺序与复合滤镜中的节点列表顺序匹配
 * &amp;lbrack；复合滤镜&amp;rbrack；具有相同组的不同节点的微调将合并到“属性”面板中的一个组中
 * &amp;lbrack；Application&amp;rbrack；每个资源类型都有专用的查看器设置
 
 **已修复：**
 
-* &amp;lbrack；应用程序在切换到2D视图时可能会崩溃
-* &amp;lbrack；Application&amp;rbrack；修复多次导出时可能出现的死锁或崩溃问题
+* &amp;lbrack；应用程序在切换到2D 视图时可能会崩溃(&amp;R)
+* &amp;lbrack；Application&amp;rbrack；修复多次导出时可能出现的死锁或崩溃
 * &amp;lbrack；Application&amp;rbrack；使声道的默认值与Substance 3D Designer一致
-* &amp;lbrack；应用程序加载项目不会触发材质重新计算
-* &amp;lbrack；Application&amp;rbrack；更新了URL以纹理化导入文档
+* &amp;lbrack；Application&amp;rbrack；加载项目不会触发材料重新计算
+* &amp;lbrack；Application&amp;rbrack；更新了URL以纹理导入文档
 * &amp;lbrack；Content&amp;rbrack；使用复合滤镜时，它要求在不应更新时进行更新（重新加载时）
-* 使用“不透明度混合”时，&amp;lbrack；Height映射中的细节消失(&amp;R)
+* 使用“不透明度”混合时，&amp;lbrack；高度图中的Content&amp;rbrack；详细信息消失
 * &amp;lbrack；UI&amp;rbrack；在“颜色”对话框中，使用滑块的文本字段可能会超出范围
 * &amp;lbrack；UI&amp;rbrack；用法列表有一个无用的垂直滚动条
 
@@ -1251,7 +1364,7 @@ ht-degree: 0%
 
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；形状光Widget无法在球面投影模式下工作
-* &amp;lbrack；互操作性&amp;rbrack；发送给Stager的位移的素材将失去位移控制
+* 发送给Stager的位移的&amp;lbrack；互操作性&amp;rbrack；材料将失去位移控制
 
 ### 3.2.1八角德
 
@@ -1286,7 +1399,7 @@ ht-degree: 0%
 * CLO导出预设中缺少&amp;lbrack；Export&amp;rbrack；金属
 * &amp;lbrack；Export&amp;rbrack；替换导出自定义预设时，显示名称不会更新
 * &amp;lbrack；图层&amp;rbrack；未发现第一个插入图层的自定义通道
-* 更改隐藏图层的微调时，重新评估&amp;lbrack；图层&amp;rbrack；素材
+* 更改隐藏图层的微调时重新评估&amp;lbrack；图层&amp;rbrack；材料
 * &amp;lbrack；Localization&amp;rbrack；工具提示在“导出”面板中未本地化
 * &amp;lbrack；物理尺寸&amp;rbrack；禁用资源物理尺寸不会移除物理规模
 * &amp;lbrack；物理尺寸&amp;rbrack；Height缩放值不能首次设置为滑块边界之外
@@ -1351,9 +1464,9 @@ ht-degree: 0%
 
 **已修复：**
 
-* &amp;lbrack；2D视图&amp;rbrack；通道在移除后保留在列表中
+* &amp;lbrack；2D 视图&amp;rbrack；通道在删除时保留在列表中
 * &amp;lbrack；Application&amp;rbrack；无法复制从操作系统文件资源管理器加载的资源
-* &amp;lbrack；Application&amp;rbrack；退出时崩溃
+* 退出时崩溃&amp;lbrack；应用程序&amp;rbrack；
 * 在“资源”面板中单击“入门资源”时，有时会崩溃&amp;lbrack；Application&amp;rbrack；
 * 删除材料时崩溃Application&amp;rbrack；(&amp;L)
 * &amp;lbrack；Application&amp;rbrack；环境变量“SUBSTANCE_DISABLE_SPECIFIC_FEATURES”在设置为“0”或“”时仍处于活动状态。
@@ -1402,16 +1515,16 @@ ht-degree: 0%
 
 **已修复：**
 
-* &amp;lbrack；互操作性&amp;rbrack；在Windows上使用Bridge中的Substance 3D Sampler打开.sbsar文件可能会失败
-* &amp;lbrack；Layers&amp;rbrack；将唯一图层移动到它下面时崩溃
+* &amp;lbrack；互操作性&amp;rbrack；在Windows上使用Bridge中的Substance 3D Sampler打开。sbsar 文件可能会失败
+* &amp;lbrack；Layers&amp;rbrack；将崩溃的唯一图层移动到它下面时
 * 更改语言时，&amp;lbrack；UI&amp;rbrack；通道设置按钮消失
-* &amp;lbrack；UI&amp;rbrack；保存项目后，“属性”面板中的材质名称消失
-* 单击“所有库”会导致崩溃(&amp;L)
+* &amp;lbrack；UI&amp;rbrack；保存项目后，“属性”面板中的材料名称消失
+* 单击“所有库”可导致崩溃(&amp;L)
 
 **已知问题：**
 
-* &amp;lbrack；实时引擎2021&amp;rbrack；计算繁重可能会使应用程序崩溃
-* &amp;lbrack；实时引擎2021&amp;rbrack；实时引擎2021将在装有AMD CPU和Nvidia GPU的Windows计算机上崩溃
+* &amp;lbrack；实时引擎2021&amp;rbrack；重型计算可以崩溃应用程序
+* &amp;lbrack；实时引擎2021&amp;rbrack；实时引擎2021将在安装了AMD CPU和Nvidia GPU的Windows计算机上崩溃
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 
 ### 3.1.1索科特尔
@@ -1428,14 +1541,14 @@ ht-degree: 0%
 * 资源将图像从资源面板拖放到属性面板(&amp;L)
 * &amp;lbrack；Project&amp;rbrack；资源名称经过整理以避免出现某些特定字符
 * SBSAR文件的&amp;lbrack；品牌化&amp;rbrack；更新文件图标
-* &amp;lbrack；Engine&amp;rbrack；更新Substance 引擎版本8.3.0
+* &amp;lbrack；引擎&amp;rbrack；更新Substance 引擎版本8.3.0
 
 **已修复：**
 
 * &amp;lbrack；Content&amp;rbrack；裁剪 — 裁剪非方形图像时保留比例
 * &amp;lbrack；Content&amp;rbrack；变换 — 使用构件时不会反转水平变换
 * 碎石；内容&amp;rbrack；砾石 — 修复所有通道上的自定义蒙版绘画
-* &amp;lbrack；Content&amp;rbrack；地板拼贴 — 修复图案拼贴和重复的问题
+* &amp;lbrack；Content&amp;rbrack；Floor拼贴 — 修复图案拼贴和重复的问题
 * 如果未安装，&amp;lbrack；资源&amp;rbrack；灰显Adobe Bridge选项
 * &amp;lbrack；拾色器&amp;rbrack；转义键可关闭拾色器
 * 使用灰度输入时，渲染&amp;brack；固定散射距离缩放(&amp;L)
@@ -1444,8 +1557,8 @@ ht-degree: 0%
 
 **已知问题：**
 
-* &amp;lbrack；实时引擎2021&amp;rbrack；计算繁重可能会使应用程序崩溃
-* &amp;lbrack；实时引擎2021&amp;rbrack；实时引擎2021将在装有AMD CPU和Nvidia GPU的Windows计算机上崩溃
+* &amp;lbrack；实时引擎2021&amp;rbrack；重型计算可以崩溃应用程序
+* &amp;lbrack；实时引擎2021&amp;rbrack；实时引擎2021将在安装了AMD CPU和Nvidia GPU的Windows计算机上崩溃
 * 拾色器可能无法在具有不同分辨率的第二台显示器上选取颜色(&amp;L)
 
 ### 3.1.0索科特尔
@@ -1487,12 +1600,12 @@ ht-degree: 0%
 * 退出时崩溃&amp;lbrack；应用程序&amp;rbrack；
 * 启动两个Sampler实例时的Application&amp;rbrack；崩溃(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；裁剪滤镜具有随机种子调整
-* &amp;lbrack；Content&amp;rbrack；某些Substance素材有时无法升级
-* &amp;lbrack；Export&amp;rbrack；使用新添加的自定义预设导出时崩溃
+* &amp;lbrack；Content&amp;rbrack；某些材料有时没有升级
+* 使用新添加的自定义预设导出时，导出&amp;rbrack；崩溃
 * &amp;lbrack；Export&amp;rbrack；导出弹出窗口中缺少包的估计大小
-* &amp;lbrack；导出&amp;rbrack；修复导出SBS和SBSAR文件时出现的内存泄漏问题
+* &amp;lbrack；Export&amp;rbrack；修复导出SBS和SBSAR文件时出现的内存泄漏问题
 * 复合滤镜&amp;brack；复合滤镜&amp;brack；复合滤镜可能有重复输入
-* 如果滤镜具有不符合的引用，&amp;lbrack；复合滤镜&amp;rbrack；崩溃
+* 如果滤镜具有不符合的引用，则&amp;lbrack；复合滤镜&amp;rbrack；崩溃
 * &amp;lbrack；使用复合滤镜重新排序图层堆叠时的复合滤镜&amp;rbrack；崩溃
 * &amp;lbrack；复合滤镜&amp;rbrack；渲染有时会挂起
 * &amp;lbrack；图像导入&amp;rbrack；导入图像会触发多个渲染
@@ -1571,17 +1684,17 @@ ht-degree: 0%
 * 加载缺少依赖项的旧项目文件夹时崩溃(&amp;L)
 * 保存后使用还原/重做时&amp;lbrack；项目&amp;rbrack；崩溃
 * &amp;lbrack；Project&amp;rbrack；打开包含环境光的Sbsar 文件时会创建材料资源
-* &amp;lbrack；项目&amp;rbrack；重命名素材可触发缩略图生成
-* &amp;lbrack；重命名材质后保存&amp;rbrack；将项目标记为未修改
-* &amp;lbrack；Project&amp;rbrack；重命名材质后未保存某些更改
+* &amp;lbrack；Project&amp;rbrack；重命名材料可以触发缩略图生成
+* &amp;lbrack；重命名材料后保存&amp;rbrack；将项目标记为未修改
+* &amp;lbrack；Project&amp;rbrack；重命名材料后未保存某些更改
 * &amp;lbrack；渲染&amp;rbrack；亮点在具有2020实时引擎的环境中可见
-* &amp;lbrack；渲染使用2021实时引擎调整大小时崩溃
+* &amp;lbrack；使用实时引擎2021调整大小时渲染&amp;rbrack；崩溃
 * &amp;lbrack；渲染&amp;rbrack；在Height级别更改时重新计算阴影
 * &amp;lbrack；Assets&amp;rbrack；连接的文件夹在添加无效文件时停止为新资源编制索引
-* 将本地文件夹与多种材质连接时&amp;lbrack；资源崩溃(&amp;R)
+* 连接具有多个材料的本地文件夹时&amp;lbrack；资源&amp;rbrack；崩溃
 * &amp;lbrack；UI&amp;rbrack； 2D/3D视图按钮缺少工具提示
 * &amp;lbrack；UI&amp;rbrack；启动时，“资源”面板中的所有资源都会高亮显示
-* 导入材质时，&amp;lbrack；UI&amp;rbrack；痕迹有时会在“资源”面板中消失
+* 导入材料时，&amp;lbrack；UI&amp;rbrack；痕迹有时会在“资源”面板中消失
 * &amp;lbrack；UI&amp;rbrack；更改语言不影响“项目”面板
 * &amp;lbrack；UI&amp;rbrack；通道设置面板显示旧版工作流程信息
 * &amp;lbrack；UI&amp;rbrack；在“属性”面板中未做微调的滤镜中正确对齐“此项目没有设置”文本
@@ -1592,15 +1705,15 @@ ht-degree: 0%
 * &amp;lbrack；UI&amp;rbrack；全屏模式不是全屏模式
 * &amp;lbrack；UI&amp;rbrack；取消停靠的面板始终位于顶部，即使该应用程序在MacOS上未处于活动状态
 * &amp;lbrack；UI&amp;rbrack；更新欢迎屏幕横幅图像
-* &amp;lbrack；Content&amp;rbrack；拼贴滤镜不处理环境遮蔽声道
-* 焊缝组件接缝选择和菱形图案导致&amp;lbrack；内容&amp;rbrack；面组缝合问题
-* &amp;lbrack；Content&amp;rbrack；浮雕滤镜以256 x 256像素工作
-* &amp;lbrack；Content&amp;rbrack；修复当偏移大于0时地板拼贴的拼贴问题
+* &amp;lbrack；Content&amp;rbrack；拼贴筛选器不处理ambient occlusion通道
+* 焊缝组件接缝选择和菱形图案的面组拼接问题(&amp;L)
+* &amp;lbrack；Content&amp;rbrack；浮雕滤镜在256 x 256像素下工作
+* &amp;lbrack；Content&amp;rbrack；修复当偏移大于0时Floor拼贴的拼贴问题
 
 **已知问题：**
 
-* &amp;lbrack；实时引擎2021&amp;rbrack；计算繁重，应用程序崩溃
-* &amp;lbrack；实时引擎2021&amp;rbrack；实时引擎2021将在同时具有AMD CPU和Nvidia GPU的Windows计算机上崩溃
+* &amp;lbrack；实时引擎2021&amp;rbrack；繁重计算，崩溃应用程序
+* &amp;lbrack；实时引擎2021&amp;rbrack；实时引擎2021将在配备AMD CPU和Nvidia GPU的Windows计算机上崩溃
 
 ### 3.0.0华夫饼
 
@@ -1636,11 +1749,11 @@ ht-degree: 0%
 * &amp;lbrack；Project&amp;rbrack；关闭Sampler后，如果自上次保存后进行了修改，则将要求您保存项目
 * &amp;lbrack；Project&amp;rbrack；项目名称显示在视口上方
 * &amp;lbrack；Project&amp;rbrack；如果项目名称未保存或包含自上次保存以来所做的修改，则项目名称将采用带星号的斜体
-* &amp;lbrack；Project&amp;rbrack；直接从操作系统资源管理器打开.ssa项目文件
-* &amp;lbrack；Project&amp;rbrack；从操作系统资源管理器中打开.sbsar将启动Sampler，同时显示一个可以使用此.sbsar文件的新项目
-* &amp;lbrack；Project&amp;rbrack；从操作系统资源管理器中打开.alch（旧版Substance Alchemist文件）
+* &amp;lbrack；Project&amp;rbrack；直接从您的操作系统资源管理器打开.ssa项目文件
+* &amp;lbrack；Project&amp;rbrack；从您的操作系统资源管理器打开.sbsar将启动Sampler，并启动一个可以使用此。sbsar 文件的新项目
+* &amp;lbrack；Project&amp;rbrack；从您的操作系统资源管理器中打开.alch（旧版Substance Alchemist文件）
 * &amp;lbrack；项目面板&amp;rbrack；包含项目中创建的所有资源的新面板
-* &amp;lbrack；项目面板&amp;rbrack；使用+图标创建资源（材质或环境光照）
+* &amp;lbrack；项目面板&amp;rbrack；使用+图标创建资源（材料或环境光）
 * &amp;lbrack；项目面板&amp;rbrack；右键单击资源可打开上下文菜单
 * &amp;lbrack；项目面板&amp;rbrack；从右键单击上下文菜单中，可以删除资源
 * &amp;lbrack；项目面板&amp;rbrack；在右键单击上下文菜单中，您可以复制资源
@@ -1648,14 +1761,14 @@ ht-degree: 0%
 * &amp;lbrack；项目面板&amp;rbrack；在资源之间切换不会丢失修改
 * &amp;lbrack；Resolution&amp;rbrack；您现在可以为所有资源设置非方形分辨率
 * &amp;lbrack；Resolution&amp;rbrack；分辨率值由项目中的资源保存
-* 环境光在Substance 3D Sampler中创建环境光(&amp;L)
-* 环境光创建环境光时，拖放图像将显示“环境光创建模板”窗口(&amp;L)
-* &amp;lbrack；环境光&amp;rbrack；在环境光创建模板中，选择环境导入以将图像在3D视图中分配给环境
-* &amp;lbrack；环境光&amp;rbrack；在环境光创建模板中，选择HDR合并，以便从多个具有不同曝光度的360度图像中创建环境光
+* &amp;lbrack；环境光&amp;rbrack；在Substance 3D Sampler中创建环境光
+* &amp;lbrack；环境光&amp;rbrack；创建环境光时，拖放图像将显示“环境光创建模板”窗口
+* &amp;lbrack；环境光&amp;rbrack；在“环境光创建模板”中，选择“环境导入”以将图像在3D视图中分配给环境
+* &amp;lbrack；环境光&amp;rbrack；在环境光创建模板中，选择HDR合并以从多个具有不同曝光度的360度图像创建环境光
 * &amp;lbrack；环境光&amp;rbrack；在环境光创建模板中，选择“用作位图”以在创建环境光之前编辑图像
-* &amp;lbrack；环境光照&amp;rbrack；在图像导入图层中指定环境使用情况，以便在3D视图中直接将图像分配给环境
-* &amp;lbrack；环境光&amp;rbrack；在环境通道的2D视图中，有一个自动颜色校正使渲染显示与3D视图中的显示相同
-* 环境光照&amp;brack；用于创建环境光的新专用内容(&amp;L)
+* &amp;lbrack；环境光&amp;rbrack；指定图像导入图层中的环境使用情况，以便在3D视图中直接将图像指定给环境
+* &amp;lbrack；环境光&amp;rbrack；在环境通道的2D 视图中，有一个自动颜色校正使渲染显示与3D视图中的显示相同
+* &amp;lbrack；环境光&amp;rbrack；用于创建环境光的新专用内容
 * 资源面板(&amp;L)&amp;R；资源面板和筛选器面板合并到新的资源面板中
 * &amp;lbrack；资源面板&amp;rbrack；资源面板现在支持以下资源类型：材料、筛选器和图像
 * &amp;lbrack；资源面板&amp;rbrack；所有入门资源都可在“入门资源”部分中访问
@@ -1711,7 +1824,7 @@ ht-degree: 0%
 * &amp;lbrack；查看器设置面板&amp;rbrack；新环境模糊参数（特定于实时引擎2021渲染器）
 * &amp;lbrack；本地化&amp;rbrack；德语和法语的新翻译
 * &amp;lbrack；Content&amp;rbrack；新的默认入门材料
-* brack；Content&amp;rbrack；新的默认环境光照(&amp;L)
+* &amp;lbrack；Content&amp;rbrack；新的默认环境光
 * &amp;lbrack；Content&amp;rbrack；所有过滤器均已更新、清除和优化
 * &amp;lbrack；Content&amp;rbrack；调整滤镜已拆分为多个滤镜
 * &amp;lbrack；Content&amp;rbrack；新建亮度/对比度滤镜
@@ -1722,14 +1835,14 @@ ht-degree: 0%
 * &amp;lbrack；Content&amp;rbrack；新建面板过滤器
 * 标记；内容标记；新建涂抹滤镜(&amp;R)
 * &amp;lbrack；Content&amp;rbrack；新建编织过滤器
-* &amp;lbrack；Content&amp;rbrack；新变形变换滤镜
+* &amp;lbrack；Content&amp;rbrack；新建变形变换滤镜
 * &amp;lbrack；Content&amp;rbrack；AO过滤器的新Height
 * &amp;lbrack；Content&amp;rbrack；正常过滤器的新Height
-* &amp;lbrack；Content&amp;rbrack；颜色替换 — 在新的受支持通道（光泽、涂层、各向异性...）中进行替换
+* &amp;lbrack；Content&amp;rbrack；颜色替换 — 在新的受支持通道（光泽、涂层、各向异性等）中进行替换
 * &amp;lbrack；Content&amp;rbrack；颜色变化 — 手动模式可精确选择要更改的颜色
-* &amp;lbrack；Content&amp;rbrack；拼贴 — 用于可视化裁剪接缝的选项
-* &amp;lbrack；Content&amp;rbrack；拼贴 — 用于绘制裁剪的接缝以实现完美拼贴的选项
-* &amp;lbrack；Content&amp;rbrack；匹配 — 添加材质以匹配其颜色和粗糙度的选项
+* &amp;lbrack；Content&amp;rbrack；拼贴 — 可视化接缝剪切的选项
+* &amp;lbrack；Content&amp;rbrack；拼贴 — 用于绘画接缝剪切以获得完美拼贴的选项
+* &amp;lbrack；Content&amp;rbrack；匹配 — 用于添加材料以匹配其颜色和粗糙度的选项
 * &amp;lbrack；Content&amp;rbrack；匹配 — 现在可以在图像上工作，以匹配另一图像的颜色
 * &amp;lbrack；Content&amp;rbrack；环境光 — 新色温滤镜
 * &amp;lbrack；Content&amp;rbrack；环境光 — 新曝光度滤镜
@@ -1739,12 +1852,12 @@ ht-degree: 0%
 * &amp;lbrack；Content&amp;rbrack；环境光照 — 新光照滤镜（球体、直线、形状、平面）
 * &amp;lbrack；Content&amp;rbrack；环境光照 — 新全景修补滤镜
 * &amp;lbrack；Content&amp;rbrack；环境光照 — 新的水平拉直滤镜
-* &amp;lbrack；Content&amp;rbrack；环境光照 — 新的HDR合并筛选器
+* &amp;lbrack；Content&amp;rbrack；环境光照 — 新的HDR合并滤镜
 
 **已知问题：**
 
-* &amp;lbrack；实时引擎2021&amp;rbrack；更改布局，使应用程序崩溃
-* &amp;lbrack；实时引擎2021&amp;rbrack；计算繁重，应用程序崩溃
+* &amp;lbrack；实时引擎2021&amp;rbrack；更改布局，崩溃应用程序
+* &amp;lbrack；实时引擎2021&amp;rbrack；繁重计算，崩溃应用程序
 * &amp;lbrack；面板&amp;rbrack； MacOS — 未停靠的面板位于所有应用程序之前
 * &amp;lbrack；构件&amp;rbrack；变换和位置构件可能会消失。 隐藏和取消隐藏图层以使其显示。
 * &amp;lbrack；导出&amp;rbrack；环境光的SBSAR导出会失去32位深度精度
@@ -1764,14 +1877,14 @@ ht-degree: 0%
 
 **已修复：**
 
-* &amp;lbrack；图层&amp;rbrack；在刺绣滤镜中微调材质时会丢失刺绣图像
+* &amp;lbrack；图层&amp;rbrack；在刺绣滤镜中微调材料会丢失刺绣图像
 
 **已知问题：**
 
-* 高分辨率图像上“图像到材质”（AI驱动）的使用可能较慢
+* 高分辨率图像上“图像到材料”（AI驱动）的使用可能会很慢
 * “内容识别填充”滤镜在高分辨率下速度较慢
 * 在滑块中键入特定值时，可以忽略昏迷或点
-* 无法将完全相同的素材图层栈叠存储两次
+* 无法存储两倍于相同图层堆叠的存储
 
 ### 2.3.1 (2020.3.1)粉丝
 
@@ -1832,7 +1945,7 @@ ht-degree: 0%
 * &amp;lbrack；缩览图&amp;rbrack；在“首选项”中更改缩览图品质
 * &amp;lbrack；引擎&amp;rbrack；更新为Substance 引擎版本8
 * &amp;lbrack；本地化&amp;rbrack；中文本地化
-* &amp;lbrack；UI&amp;rbrack；实验性专色拾色器
+* &amp;lbrack；UI&amp;rbrack；实验专色选择器
 * &amp;lbrack；Content&amp;rbrack；新环境图- Studio 06
 * &amp;lbrack；Content&amp;rbrack；添加Atlas生成器过滤器
 * &amp;lbrack；Content&amp;rbrack；添加Atlas Splitter过滤器
@@ -1859,15 +1972,15 @@ ht-degree: 0%
 * &amp;lbrack；Export&amp;rbrack；某些导出预设有时缺失
 * &amp;lbrack；Content&amp;rbrack；油画绘画效果 — 使用高位移振幅固定Height范围
 * &amp;lbrack；Content&amp;rbrack；使其成为高级拼贴 — 在导出时不刷掉基色
-* &amp;lbrack；Content&amp;rbrack；使其成为高级拼贴 — 当AO太强时基色上的白色蒙版
+* &amp;lbrack；Content&amp;rbrack；使其成为高级拼贴 — 当AO太强时，白色蒙版于基色
 * &amp;lbrack；Content&amp;rbrack；调整 — 现在可用于图像(scan1、...)
 
 **已知问题：**
 
-* 高分辨率图像上“图像到材质”（AI驱动）的使用可能较慢
+* 高分辨率图像上“图像到材料”（AI驱动）的使用可能会很慢
 * “内容识别填充”滤镜在高分辨率下速度较慢
 * 在滑块中键入特定值时，可以忽略昏迷或点
-* 无法将完全相同的素材图层栈叠存储两次
+* 无法存储两倍于相同图层堆叠的存储
 
 ### 2.2.1 (2020.2.1)乌敦
 
@@ -1880,7 +1993,7 @@ ht-degree: 0%
 **已修复：**
 
 * &amp;lbrack；Layers&amp;rbrack；图像到材料（AI支持）不适用于Specular/光泽度工作流程
-* &amp;lbrack；Layers&amp;rbrack；在使用“图像到材质”（AI驱动）时视频内存不足时崩溃
+* 使用“图像到材料”（由AI提供支持）时视频内存不足时崩溃图层(&amp;L)
 * &amp;lbrack；Layers&amp;rbrack；打开堆叠时不使用磁盘缓存进行显示
 * Nvidia RTX 8000的&amp;lbrack；图层和rbrack；检测
 * Layers&amp;rbrack；Layers&amp;rbrack；有时不可能将图层移到“飞溅”输入之外(&amp;L)
@@ -1900,7 +2013,7 @@ ht-degree: 0%
 * &amp;lbrack；退出时Application&amp;rbrack；稀有崩溃
 * 将文件拖放到欢迎屏幕时崩溃(&amp;lbrack；Application&amp;rbrack；)
 * 加载损坏的崩溃文件时的&amp;lbrack；Application&amp;rbrack；环境
-* &amp;lbrack；Application&amp;rbrack；快速切换渲染的资源时发生罕见崩溃
+* &amp;lbrack；快速切换渲染的资源时Application&amp;rbrack；少见崩溃
 * &amp;lbrack；应用程序在资源计算时退出时冻结(&amp;R)
 * &amp;lbrack；Application&amp;rbrack；在macos上极少启动崩溃
 * 启动后立即关闭应用程序时发生&amp;lbrack；Application&amp;rbrack；死锁
@@ -1942,7 +2055,7 @@ ht-degree: 0%
 * 拖放；图层&amp;R；按住Shift并拖放可自动散点地图集(&amp;L)
 * &amp;lbrack；图层&amp;rbrack； Alt +拖放操作可插入材料作为贴花
 * &amp;lbrack；Layers&amp;rbrack；从Substance Designer轻松公开转换矩阵
-* &amp;lbrack；Layers&amp;rbrack；将纹理放到非空栈栈中会自动分配给正确的通道
+* &amp;lbrack；Layers&amp;rbrack；将纹理放置在非空堆叠中时，会自动分配给正确的通道
 * &amp;lbrack；图层&amp;rbrack；新图层类型：复合滤镜
 * &amp;lbrack；参数&amp;rbrack；支持Substance字符串输入
 * &amp;lbrack；UI&amp;rbrack；为弹出窗口和菜单添加了投影
@@ -1953,7 +2066,7 @@ ht-degree: 0%
 * 为Substance Designer2020.1.2 (10.1.2)导出&amp;lbrack；导出&amp;rbrack；Substance文件
 * Lbrack；Performance&amp;rbrack；更好的应用程序启动时间(&amp;L)
 * &amp;lbrack；Performance&amp;rbrack；改进异步任务处理
-* &amp;lbrack；Performance&amp;rbrack；在添加、删除或移动图层时提高图层栈栈性能
+* &amp;lbrack；Performance&amp;rbrack；在添加、删除或移动图层时提高图层堆叠性能
 * &amp;lbrack；性能&amp;rbrack；图像到材料（AI驱动）在RTX GPU上运行速度更快
 * &amp;lbrack；Content&amp;rbrack；新网格：女性T恤、男性T恤、鞋
 * &amp;lbrack；Content&amp;rbrack；新混合模式 — 每通道混合
@@ -1984,13 +2097,13 @@ ht-degree: 0%
 * 在使用自定义筛选器的项目之间切换工作流时，&amp;lbrack；Layers&amp;rbrack； workflow_type值不会更新
 * &amp;lbrack；Layers&amp;rbrack；未选中任何图层时禁用“移除图层”按钮
 * 加载包含仿制修补程序的资源时崩溃(&amp;lbrack；Layers&amp;rbrack；)
-* &amp;lbrack；图层&amp;rbrack；正常到Height滤镜在MacOs上崩溃
+* MacOs上的&amp;lbrack；图层&amp;rbrack；正常到Height滤镜崩溃
 * 在来回加载环境图时&amp;lbrack；Application&amp;rbrack；崩溃
 * 安装某些图形输入板驱动程序时出现应用程序和Rbrack；性能问题(&amp;L)
 * &amp;lbrack；Application&amp;rbrack； EXR 32位文件导入为黑色
 * 加载和卸载资源时的Application&amp;rbrack；崩溃(&amp;L)
 * 从浏览切换到创建时崩溃&amp;lbrack；应用程序&amp;rbrack；
-* 保存素材时目标集合不是来自当前项目的(&amp;L)
+* 保存材料时目标集合不是来自当前项目的(&amp;L)
 * &amp;lbrack；应用程序&amp;rbrack；修复备份并重新启动
 * &amp;lbrack；图像导入&amp;rbrack；正确导入灰度图像
 * &amp;lbrack；Content&amp;rbrack；用于新矩阵处理的新筛选器
@@ -1998,23 +2111,23 @@ ht-degree: 0%
 * &amp;lbrack；Content&amp;rbrack；使用Make it tile高级滤镜修复色偏
 * &amp;lbrack；Performance&amp;rbrack；打开颜色对话框时速度较慢并重新计算当前图层
 * 键盘快捷键有时不起作用(&amp;L)
-* &amp;lbrack；2D视图&amp;rbrack；内容识别填充需要无用的首次单击才能使用
-* 删除本地磁盘中的文件夹后，仍会监视这些文件夹是否有更新(&amp;L)
+* &amp;lbrack；2D 视图&amp;rbrack；内容识别填充需要无用的首次单击才能工作
+* &amp;lbrack；资源删除后，仍会监视本地磁盘中的文件夹以查找更新(&amp;R)
 * &amp;lbrack；资源&amp;rbrack；从文件系统中删除链接文件夹不会将其删除
 * 不导出自定义导出预设中的自定义用途(&amp;L)
-* &amp;lbrack；导出&amp;rbrack；导出路径中包含特殊字符的.sbsar文件失败
+* &amp;lbrack；导出&amp;rbrack；导出path中包含特殊字符的。sbsar 文件失败
 
 **已知问题：**
 
-* 重复计算“图像到材质”（AI驱动）可能会触发崩溃（内存不足）
-* 反复重新计算Delighter可能会触发崩溃（内存不足）
-* 高分辨率图像上“图像到材质”（AI驱动）的使用可能较慢
-* 在低VRAM的GPU上使用图像到材质（AI驱动）可能会触发崩溃（内存不足）
-* “图像到材质”（AI驱动）在PBRSpecular/光泽度上不可用
-* 使用较旧的NVIDIA驱动程序（低于400.x）时Delighter崩溃
+* 重复计算“图像到材料”（AI驱动）可能会触发崩溃（内存不足）
+* 反复计算“愉悦”可能会触发崩溃（内存不足）
+* 高分辨率图像上“图像到材料”（AI驱动）的使用可能会很慢
+* 在VRAM不足的GPU上使用“图像到材料”（AI驱动）可能会触发崩溃（内存不足）
+* PBRSpecular/光泽度上无“图像到材料”（AI驱动）可用
+* 使用较旧的NVIDIA驱动程序（低于400.x）的Delighter崩溃
 * “内容识别填充”滤镜在高分辨率下速度较慢
 * 在滑块中键入特定值时，可以忽略昏迷或点
-* 无法将完全相同的素材图层栈叠存储两次
+* 无法存储两倍于相同图层堆叠的存储
 
 ### 2.1.1 (2020.1.1)提拉米苏
 
@@ -2024,7 +2137,7 @@ ht-degree: 0%
 
 * &amp;lbrack；Project&amp;rbrack；导出和导入元数据
 * &amp;lbrack；Application&amp;rbrack；Ctrl+S现在可在Explore中保存预设
-* &amp;lbrack；Performance&amp;rbrack；使用渲染缓存，而不是重新计算保存的材质，分辨率最高可达2k
+* &amp;lbrack；Performance&amp;rbrack；使用渲染缓存，而不是重新计算存储的材料，分辨率最高可达2k
 
 **已修复：**
 
@@ -2032,11 +2145,11 @@ ht-degree: 0%
 * &amp;lbrack；UI&amp;rbrack；在滑块中输入负值是固定的
 * &amp;lbrack；UI&amp;rbrack；组合框：键盘箭头和滚动条现在可以使用
 * &amp;lbrack；UI&amp;rbrack；在2D 视图中的“材料输出”和“图层输入”之间切换时，保留选定的通道
-* &amp;lbrack；图层&amp;rbrack；修复了在基础材质中添加自定义声道时崩溃的问题
+* &amp;lbrack；图层&amp;rbrack；在基础材质中添加自定义声道时的固定崩溃
 * &amp;lbrack；处理图层时的图层&amp;rbrack；崩溃
-* &amp;lbrack；Layers&amp;rbrack；自定通道不与保存的材质一起显示
+* &amp;lbrack；Layers&amp;rbrack；自定通道不与保存的材料一起显示
 * &amp;lbrack；Application&amp;rbrack；修复了导入资源时出现的罕见崩溃
-* &amp;lbrack；Application&amp;rbrack；退出时崩溃
+* 退出时崩溃&amp;lbrack；应用程序&amp;rbrack；
 * 切换预设时，&amp;lbrack；Application&amp;rbrack；组合框现在会显示正确的值
 * &amp;lbrack；Export&amp;rbrack；已将Enscape预设重命名为Enscape Revit
 * &amp;lbrack；Export&amp;rbrack；删除导出预设后可导入它
@@ -2048,7 +2161,7 @@ ht-degree: 0%
 * &amp;lbrack；Project&amp;rbrack；导入项目时修复崩溃
 * &amp;lbrack；资源在早期版本中导入的自定义筛选器有效(&amp;R)
 * &amp;lbrack；具有相同名称的资源&amp;rbrack；材料不再相互擦除
-* 链接本地文件夹时资源崩溃(&amp;L)
+* 链接本地文件夹时崩溃资源(&amp;L)
 * &amp;lbrack；资源和rbrack；初学者材质用户创建的文件夹在重新启动后不再被删除
 * &amp;lbrack；Inspire&amp;rbrack；修复材料/收藏夹放置区域，并在使用未保存的材料时添加警告消息
 
@@ -2092,13 +2205,13 @@ ht-degree: 0%
 * &amp;lbrack；欢迎屏幕&amp;rbrack；新的欢迎横幅
 * &amp;lbrack；Project&amp;rbrack；启动时打开上一个项目
 * 打包；UI&amp;rbrack；新建组合框样式(&amp;L)
-* &amp;lbrack；2D视图&amp;rbrack；在2D视图中聚焦的快捷键
+* 在2d视图中聚焦的&amp;lbrack；2D 视图&amp;rbrack； F快捷键
 * &amp;lbrack；Filters&amp;rbrack；在图形中添加了对alchemist：：parameterVisibility标记的支持
 * &amp;lbrack；Filters&amp;rbrack；进行全局调整，以根据工作流程管理参数可见性
 * &amp;lbrack；资源&amp;rbrack；使用配置文件设置资源和链接文件夹的新命令行选项
 * &amp;lbrack；版本检查器&amp;rbrack；版本检查的配置
 * &amp;lbrack；Content&amp;rbrack；新入门材料
-* &amp;lbrack；Content&amp;rbrack；将位图转换为素材 — 添加定义金属通道的可能性（统一、自定义图像导入、拾色）
+* &amp;lbrack；Content&amp;rbrack；材料位图 — 添加定义金属通道的可能性（统一、自定义图像导入、拾色）
 * &amp;lbrack；Content&amp;rbrack；调整 — 添加对PBRSpecular/光泽度工作流程的支持
 * &amp;lbrack；Content&amp;rbrack；Atlas Scatter — 新参数
 
@@ -2129,7 +2242,7 @@ ht-degree: 0%
 * &amp;lbrack；资源&amp;rbrack；在尝试打开已删除的。sbsar 文件时修复了崩溃
 * &amp;lbrack；Performance&amp;rbrack；避免加载材料以访问其参数
 * &amp;lbrack；仅在项目或创作材料中使用时，才备份资源(&amp;R)
-* &amp;lbrack；Export&amp;rbrack；导出队列中的固定素材有时会被跳过或用错误的参数导出
+* &amp;lbrack；Export&amp;rbrack；导出队列中的固定材料有时会被跳过或用错误的参数导出
 * &amp;lbrack；2D 视图&amp;rbrack；恢复平移和缩放
 * Content&amp;rbrack；镶板图案考虑了Ambient occlusion声道(&amp;L)
 * &amp;lbrack；Content&amp;rbrack；绘画 — 启用自定义蒙版时显示蒙版输入
@@ -2240,22 +2353,22 @@ ht-degree: 0%
 * &amp;lbrack；Layers&amp;rbrack；可将图像定义为声道（base color、正常、Height...） 在图像导入图层中
 * &amp;lbrack；Content&amp;rbrack；新Atlas Scatter筛选器以从Substance Source散点新的贴图集元素
 * &amp;lbrack；Content&amp;rbrack；新油绘画效果滤镜
-* &amp;lbrack；Content&amp;rbrack；新通道生成滤镜，可根据基色和法线图生成Height、环境遮蔽和粗糙度
+* &amp;lbrack；Content&amp;rbrack；新的声道生成过滤器，用于从base color和法线图生成Height、ambient occlusion和粗糙度
 
 **已修复：**
 
-* &amp;lbrack；UI&amp;rbrack；重新激活图层栈栈工具栏上的工具提示
+* &amp;lbrack；UI&amp;rbrack；重新激活图层堆叠工具栏上的工具提示
 * &amp;lbrack；UI&amp;rbrack；修复在滑块值中键入两个小数点时出现的问题
 * &amp;lbrack；Performance&amp;rbrack；修复在材料之间快速切换时的崩溃
 * &amp;lbrack；Export&amp;rbrack；在导出结束前切换到另一材料不再会崩溃
 * 右键单击材料时，&amp;lbrack；资源和rbrack；上下文菜单显示在列表顶部
-* &amp;lbrack；Layers&amp;rbrack；当图层栈栈为空时，“单击此处”链接有效
+* &amp;lbrack；Layers&amp;rbrack；图层堆叠为空时，“单击此处”链接有效
 * 如果是在Alchemist中创建的材料，&amp;lbrack；预设&amp;rbrack；删除“调整”面板中的“存储”按钮
-* &amp;lbrack；调整&amp;rbrack；在Alchemist中创建的材料时显示的信息消息
-* &amp;lbrack；Viewport&amp;rbrack；Specular level纹理的默认值被更正为0.04
+* 当材料是在Alchemist中创建时显示的信息消息(&amp;L)
+* &amp;lbrack；视口&amp;rbrack；Specular level纹理的默认值被更正为0.04
 * &amp;lbrack；文件菜单&amp;rbrack；修复并重命名“保存”和“另存为”选项
 * &amp;lbrack；引擎&amp;rbrack；更新Substance引擎版本以避免在导入期间崩溃某些SBSAR文件。
-* &amp;lbrack；Content&amp;rbrack；拼贴滤镜正在环境遮蔽通道上工作
+* &amp;lbrack；Content&amp;rbrack；拼贴筛选器正在ambient occlusion频道上工作
 * &amp;lbrack；Content&amp;rbrack；裁剪滤镜正在ambient occlusion频道上工作
 * &amp;lbrack；Content&amp;rbrack；水滤镜修改获得高度图
 * &amp;lbrack；Content&amp;rbrack；在不透明度混合模式下更正顶部材料的拼贴
@@ -2362,10 +2475,10 @@ ht-degree: 0%
 
 **已知问题：**
 
-* 不建议在一个素材中使用多个喜悦
-* 使用较旧的NVIDIA驱动程序（低于400.x）时Delighter崩溃
+* 不建议在一个材料中使用多个喜悦
+* 使用较旧的NVIDIA驱动程序（低于400.x）的Delighter崩溃
 * 在滑块中键入特定值时，可以忽略昏迷或点
-* “正常使用Height”滤镜可能会在MacOS上崩溃
+* “正常使用Height”滤镜可以在MacOS上崩溃
 
 ## 测试版
 
@@ -2380,16 +2493,16 @@ ht-degree: 0%
 **已修复：**
 
 * &amp;lbrack；Create&amp;rbrack；某些滤镜列在快速访问器中，但未列在滤镜面板中
-* &amp;lbrack；MacOS&amp;rbrack；修复了退出时出现的一些崩溃问题
+* &amp;lbrack；MacOS&amp;rbrack；修复了退出时的某些崩溃
 
 **已知问题：**
 
-* 不建议在一个素材中使用多个喜悦
-* 使用较旧的NVIDIA驱动程序（低于400.x）时Delighter崩溃
+* 不建议在一个材料中使用多个喜悦
+* 使用较旧的NVIDIA驱动程序（低于400.x）的Delighter崩溃
 * 不建议使用“愉悦”阶段的快速可见性切换
 * Tif图像未显示在“图像导入”图层的“属性”面板中
 * 在滑块中键入特定值时，可以忽略昏迷或点
-* “正常使用Height”滤镜可能会在MacOS上崩溃
+* “正常使用Height”滤镜可以在MacOS上崩溃
 * 在MacOS上退出时仍然可以随机崩溃
 
 ### 0.8.0-beta藜麦
@@ -2398,22 +2511,22 @@ ht-degree: 0%
 
 **已添加：**
 
-* &amp;lbrack；资源&amp;rbrack；在本地磁盘上连接和镜像材质文件夹
-* &amp;lbrack；资源&amp;rbrack；浏览您的材质文件夹及其子文件夹
-* &amp;lbrack；资源&amp;rbrack；将材质资源面板分离到一个单独的窗口中，以全屏查看资源
+* &amp;lbrack；资源&amp;rbrack；在本地磁盘上连接和镜像材料文件夹
+* &amp;lbrack；资源&amp;rbrack；浏览材料文件夹及其子文件夹
+* &amp;lbrack；资源&amp;rbrack；将材料资源面板分离到一个单独的窗口中，以全屏查看资源
 * &amp;lbrack；资源&amp;rbrack；支持文件夹和子文件夹导航的新资源面板布局
 * &amp;lbrack；资源&amp;rbrack；使用breadcrum浏览文件夹
 * &amp;lbrack；资源&amp;rbrack；强制同步您的本地文件夹，通过右键单击使用“同步”选项进行同步
 * &amp;lbrack；资源&amp;rbrack；断开您的本地文件夹连接，通过右键单击可访问“断开连接”选项
 * &amp;lbrack；Manage&amp;rbrack；显示Substance文件的嵌入标签
 * &amp;lbrack；管理&amp;rbrack；添加、编辑和删除材料的标签
-* 打包；管理和打包；评价材质(&amp;R)
+* &amp;lbrack；管理&amp;rbrack；评价材料
 * &amp;lbrack；图层&amp;rbrack；支持全景输出
 * &amp;lbrack；Layers&amp;rbrack；您可以在“图像导入”图层中删除图像输入
 * &amp;lbrack；图层&amp;rbrack；自动选择新添加的图层
 * 图层删除后自动选择下方图层的&amp;lbrack；图层&amp;rbrack；
 * &amp;lbrack；UX&amp;rbrack；在切换到其他实验室时保持左面板可见性
-* &amp;lbrack；UX&amp;rbrack；在非空图层栈栈中导入图像时，不创建基底图层或打开材质工作流程弹出窗口
+* &amp;lbrack；UX&amp;rbrack；在非空图层堆叠中导入图像时，不创建基本图层或打开材料工作流程弹出窗口
 * &amp;lbrack；UI&amp;rbrack；新建文本字段样式
 * &amp;lbrack；UI&amp;rbrack；新建搜索框样式
 * &amp;lbrack；UI&amp;rbrack；新建面板标题样式
@@ -2437,13 +2550,13 @@ ht-degree: 0%
 
 **已知问题：**
 
-* 不建议在一个素材中使用多个喜悦
-* 使用较旧的NVIDIA驱动程序（低于400.x）时Delighter崩溃
+* 不建议在一个材料中使用多个喜悦
+* 使用较旧的NVIDIA驱动程序（低于400.x）的Delighter崩溃
 * 不建议使用“愉悦”阶段的快速可见性切换
 * Tif图像未显示在“图像导入”图层的“属性”面板中
 * 在滑块中键入特定值时，可以忽略昏迷或点
-* “正常使用Height”滤镜可能会在MacOS上崩溃
-* 在MacOS上退出时可能会随机崩溃
+* “正常使用Height”滤镜可以在MacOS上崩溃
+* 在MacOS上退出时可以随机崩溃
 
 ### 0.7.0-beta胡椒
 
@@ -2488,13 +2601,13 @@ ht-degree: 0%
 
 **已知问题：**
 
-* 不建议在一个素材中使用多个喜悦
-* 使用较旧的NVIDIA驱动程序（低于400.x）时Delighter崩溃
+* 不建议在一个材料中使用多个喜悦
+* 使用较旧的NVIDIA驱动程序（低于400.x）的Delighter崩溃
 * 不建议使用“愉悦”阶段的快速可见性切换
 * 自定义环境导入可能会变成黑色
 * Tif图像未显示在“图像导入”图层的“属性”面板中
 * 在滑块中键入特定值时，可以忽略昏迷或点
-* “正常使用Height”滤镜可能会在MacOS上崩溃
+* “正常使用Height”滤镜可以在MacOS上崩溃
 
 ### 0.6.1-Beta橙色
 
@@ -2575,8 +2688,8 @@ ht-degree: 0%
 
 **已知问题：**
 
-* 不建议在一个素材中使用多个喜悦
-* 使用较旧的NVIDIA驱动程序（低于400.x）时Delighter崩溃
+* 不建议在一个材料中使用多个喜悦
+* 使用较旧的NVIDIA驱动程序（低于400.x）的Delighter崩溃
 * Delighter阶段的快速可见性切换会影响性能
 * 自定义环境导入可能会变成黑色
 * Tif图像未显示在“图像导入”图层的“属性”面板中
@@ -2589,7 +2702,7 @@ ht-degree: 0%
 
 **已添加：**
 
-* 在“资源”面板中按材质名称搜索
+* 在“资源”面板中按材料名称搜索
 * &amp;lbrack；UI&amp;rbrack；仿制工具带有画笔大小可视化的新UI
 * &amp;lbrack；UI&amp;rbrack；选择并删除隐藏阶段
 * &amp;lbrack；UI&amp;rbrack；新建文本字段UI
@@ -2620,12 +2733,12 @@ ht-degree: 0%
 * &amp;lbrack；导出&amp;rbrack； SBSAR导出遵循与材料相同的准则
 * 可拖动&amp;lbrack；UI&amp;rbrack；滚动条
 * 文件夹和文件路径支持特殊字符
-* 保存材质时重新生成缩略图
+* 保存材料时重新生成缩略图
 
 **已知问题：**
 
-* 不建议在一个素材中使用多个喜悦
-* 使用较旧的NVIDIA驱动程序（低于400.x）时Delighter崩溃
+* 不建议在一个材料中使用多个喜悦
+* 使用较旧的NVIDIA驱动程序（低于400.x）的Delighter崩溃
 * Delighter阶段的快速可见性切换会影响性能
 * 自定义环境导入可能会变成黑色
 * Tif图像未显示在“图像导入”图层的“属性”面板中
@@ -2711,25 +2824,25 @@ ht-degree: 0%
 * 按Ctrl+Shift+S将&amp;lbrack；Data&amp;rbrack；另存为材料
 * 按Ctrl+S保存材料(&amp;L)；Data&amp;R
 * &amp;lbrack；Data&amp;rbrack；集合和材料跨版本兼容
-* &amp;lbrack；Data&amp;rbrack；使用最新滤镜更新材质图层栈栈
+* &amp;lbrack；Data&amp;rbrack；使用最新过滤器更新图层堆叠
 * &amp;lbrack；Data&amp;rbrack；导入的自定义过滤器的热重装
 * &amp;lbrack；UI&amp;rbrack；计算时视口中的视觉反馈
 * &amp;lbrack；UI&amp;rbrack；新建按钮样式
 * &amp;lbrack；UI&amp;rbrack；保存弹出窗口显示活动收藏夹的名称
 * &amp;lbrack；UI&amp;rbrack；修改图像的源图像导入图层
 * 现在支持&amp;lbrack；Content&amp;rbrack；自定义用法
-* 图像输入参数中支持更多图像格式(&amp;L)
-* &amp;lbrack；Content&amp;rbrack；新的拼贴滤镜名为Make It Tile Advanced
+* 图像输入参数支持更多图像格式(&amp;L)
+* &amp;lbrack；Content&amp;rbrack；名为Make It Tile Advanced的新拼贴过滤器
 * &amp;lbrack；Content&amp;rbrack；水滤镜的更新
 
 **已修复：**
 
-* “位图到材质”处理Specular/光泽度工作流程
+* 用于材料处理Specular/光泽度工作流程的位图
 
 **已知问题：**
 
-* 不建议在一个素材中使用多个喜悦
-* 使用较旧的NVIDIA驱动程序（低于400.x）时Delighter崩溃
+* 不建议在一个材料中使用多个喜悦
+* 使用较旧的NVIDIA驱动程序（低于400.x）的Delighter崩溃
 * RTX GPU卡不支持Delighter
 * Delighter阶段的快速可见性切换会影响性能
 
@@ -2836,19 +2949,19 @@ ht-degree: 0%
 * 可以在全屏模式下设置&amp;lbrack；MacOS&amp;rbrack；Substance Alchemist
 * &amp;lbrack；Filter&amp;rbrack；导入自定义蒙版以管理两个材料之间的混合
 * 标记；过滤器&amp;标记；控制苔藓缩放(&amp;R)
-* &amp;lbrack；Filter&amp;rbrack；克隆修补程序更新
+* &amp;lbrack；Filter&amp;rbrack；仿制修补程序更新
 
 **已修复：**
 
 * 在参数列表中的图像输入中添加图像将更新输出
-* “导入自定滤镜”不会添加黑色的环境遮蔽和黑色的不透明度
+* “导入自定滤镜”不会添加黑色Ambient occlusion和黑色不透明度
 
 **已知问题：**
 
-* 使用早期版本创建的素材在新版本中不可用。
+* 使用早期版本创建的材料在新版本中不可用。
 * &amp;lbrack；MacOS&amp;rbrack；关闭Substance Alchemist可能需要“强制退出”
-* 不建议在一个素材中使用多个喜悦
-* 使用较旧的NVIDIA驱动程序（低于400.x）时Delighter崩溃
+* 不建议在一个材料中使用多个喜悦
+* 使用较旧的NVIDIA驱动程序（低于400.x）的Delighter崩溃
 * Delighter阶段的快速可见性切换会影响性能
 * 材料导出可以崩溃
 
@@ -2874,5 +2987,5 @@ ht-degree: 0%
 
 **已知问题：**
 
-* 通过快速切换图层可见性而拉长的光照
+* 通过快速切换图层可见性来拉伸假期
 * 焦点重置相机角度
