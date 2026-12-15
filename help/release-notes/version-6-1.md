@@ -2,9 +2,9 @@
 description: 查看Substance 3D Sampler版本6.1的发行说明，了解新增功能、改进和工作流程增强功能。
 title: 版本6.1
 hold: false
-source-git-commit: 19e596468a9144ad032ba2a488487fd4582ee5e0
+source-git-commit: 5d4bac88a555a8d46d2480d1d835e116c28645f4
 workflow-type: tm+mt
-source-wordcount: '1406'
+source-wordcount: '1424'
 ht-degree: 0%
 ---
 
@@ -34,11 +34,20 @@ ht-degree: 0%
 
 ![](../assets/v6.1/6_1-Checked.png)
 
+## V6.1.1发行说明
+
+*（发布日期：2026年12月15日）*
+
+**已修复：**
+
+* [3D 视图]修复内置网格
+* [应用程序]修复sbsar导出
+
 ## V6.1发行说明
 
 *（发布日期：2026年12月8日）*
 
-## 已添加
+**已添加**
 
 * &amp;lbrack；3D 视图&amp;rbrack；使用细分版本更新内置网格
 * &amp;lbrack；Application&amp;rbrack；报告最低硬件要求警告的新方法
@@ -58,7 +67,7 @@ ht-degree: 0%
 * &amp;lbrack；UI&amp;rbrack；左侧导览栏工具（色调均化、裁切、拼贴、变换、修复、颜色……）的快捷方式
 * &amp;lbrack；UI&amp;rbrack；升级qt-spectrum以获取最新图标
 
-## 固定
+**已修复**
 
 * &amp;lbrack；3D 视图&amp;rbrack；修复立即UV 偏移和旋转，移除OpenPBR的正常缩放
 * &amp;lbrack；3D 视图&amp;rbrack；修复Linux上的Hydra视口渲染
